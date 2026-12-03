@@ -2496,12 +2496,6 @@ function bindVipChat(){
   $('#imgDlg').addEventListener('click',e=>{ if(e.target.id==='imgDlg') $('#imgDlg').close() });
 }
 
-/* ===================== เริ่มทำงาน ===================== */
-$('#year').textContent = new Date().getFullYear();
-setTheme(load(K.theme, window.matchMedia&&matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light'));
-applySet();buildChips();buildSelects();bind();bindAuth();bindAdmin();bindMenu();bindExtra();bindSocial();bindVipChat();bindChipScroll();bindWhale();render();setDaily(false);route();
-backend.init(onAuth).catch(e=>{console.error('[TechWhale] backend.init',e);authReady=true;toast('เชื่อมต่อระบบบัญชีไม่ได้ ใช้งานแบบแขกไปก่อน ('+((e&&(e.code||e.message))||'โหลด Firebase SDK ไม่ได้ ตรวจอินเทอร์เน็ต/ตัวบล็อกโฆษณา')+')')});
-})();
 
 /* ===================== ส่วนเสริม: ยศ · แต้ม · ร้านแลกแต้ม · แอดมินแบ่งหน้า · โฆษณา ===================== */
 var TW_RANKS=[[0,'🐟','ลูกวาฬ'],[30,'🐬','โลมาน้อย'],[100,'🦈','ฉลามนักคิด'],[250,'🐋','วาฬเงิน'],[500,'🐳','วาฬทอง'],[1000,'🐉','ตำนานเทควาฬ']];
@@ -2619,7 +2613,7 @@ function twAdGo(i){ const vp=$('#twAdVp'), c=[...vp.children], n=c.length; if(!n
 async function twAdsLoad(t){
   t=t||0;
   try{ if(USE_FB&&!(FB&&FB.db)){ if(t<12) setTimeout(()=>twAdsLoad(t+1),700); return }
-    const a=await SH.list('ads'); twAdsData=a.filter(x=>x&&x.t).sort((x,y)=>(y.ts||0)-(x.ts||0)).slice(0,10) }catch(_){ twAdsData=null }
+    const a=await SH.list('official'); twAdsData=a.filter(x=>x&&x.ad&&x.t).sort((x,y)=>(y.ts||0)-(x.ts||0)).slice(0,10) }catch(_){ twAdsData=null }
   twAdsRender(); twAdList();
 }
 function twAdList(){
@@ -2642,10 +2636,10 @@ function twAdList(){
     const t=$('#adT').value.trim(), l=$('#adL').value.trim(), d=$('#adD').value.trim(), bt=$('#adB').value.trim(), f=$('#adI').files[0];
     if(!t){ toast('ใส่หัวข้อโฆษณาก่อน'); return } if(l&&!/^https?:\/\//i.test(l)){ toast('ลิงก์ต้องขึ้นต้นด้วย https://'); return }
     let img=''; if(f){ try{ img=await imgToData(f,1200,400,.78,true) }catch(_){ toast('อัปโหลดรูปไม่สำเร็จ'); return } }
-    const id='a'+Date.now().toString(36);
-    try{ await SH.set('ads',id,{id,t,l,d,b:bt,img,ts:Date.now()}); e.target.reset(); toast('เพิ่มโฆษณาแล้ว'); twAdsLoad() }catch(_){ toast('บันทึกไม่ได้ — ต้องเพิ่มกฎ Firestore ของ ads ก่อน') } });
+    const id='ad_'+Date.now().toString(36);
+    try{ await SH.set('official',id,{id,ad:1,t,l,d,b:bt,img,ts:Date.now()}); $('#adForm').reset(); toast('เพิ่มโฆษณาแล้ว'); twAdsLoad() }catch(x){ toast('บันทึกโฆษณาไม่สำเร็จ — ต้องล็อกอินด้วยบัญชีแอดมินที่ Firebase'+(typeof fbWhy==='function'?fbWhy(x):'')) } });
   $('#adList').addEventListener('click',async e=>{ const b=e.target.closest('[data-addel]'); if(!b||!confirm('ลบโฆษณานี้ใช่หรือไม่')) return;
-    try{ await SH.del('ads',b.dataset.addel); toast('ลบแล้ว'); twAdsLoad() }catch(_){ toast('ลบไม่สำเร็จ') } });
+    try{ await SH.del('official',b.dataset.addel); toast('ลบแล้ว'); twAdsLoad() }catch(_){ toast('ลบไม่สำเร็จ — ต้องล็อกอินด้วยบัญชีแอดมินที่ Firebase') } });
 })();
 function socialReady(){ officialWatch(); syncPub(); loadComm(); pendBadge(); chatRestart(); supWatch(); if(isAdmin) admSupStart(); twAdsLoad() }
 twAdsLoad();
@@ -2663,6 +2657,12 @@ function twStatPaint(){
 function twBeat(){ try{ if(!USE_FB||!user||!FB||!FB.db||document.hidden) return; FB.db.collection('users').doc(user.uid).set({lastSeen:firebase.firestore.FieldValue.serverTimestamp()},{merge:true}).catch(()=>{}) }catch(_){} }
 setInterval(twBeat,60000); setInterval(()=>{ try{ twStatPaint() }catch(_){} },15000); setTimeout(twBeat,8000);
 document.addEventListener('visibilitychange',()=>{ if(!document.hidden) twBeat() });
+/* ===================== เริ่มทำงาน ===================== */
+$('#year').textContent = new Date().getFullYear();
+setTheme(load(K.theme, window.matchMedia&&matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light'));
+applySet();buildChips();buildSelects();bind();bindAuth();bindAdmin();bindMenu();bindExtra();bindSocial();bindVipChat();bindChipScroll();bindWhale();render();setDaily(false);route();
+backend.init(onAuth).catch(e=>{console.error('[TechWhale] backend.init',e);authReady=true;toast('เชื่อมต่อระบบบัญชีไม่ได้ ใช้งานแบบแขกไปก่อน ('+((e&&(e.code||e.message))||'โหลด Firebase SDK ไม่ได้ ตรวจอินเทอร์เน็ต/ตัวบล็อกโฆษณา')+')')});
+})();
 </script>
 </body>
 </html>
