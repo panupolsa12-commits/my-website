@@ -462,17 +462,7 @@ dialog{margin:auto}                         /* ตัวรีเซ็ต *{mar
 .tw-mbar{display:flex;gap:8px;flex-wrap:wrap;margin:6px 0 10px}.tw-mbar input{flex:1;min-width:180px}
 .tw-mbar input,.tw-mbar select{padding:9px 12px;border:1px solid var(--line);border-radius:10px;background:var(--card);color:inherit;font:inherit}
 .tw-mpg{margin:14px 0 0!important}
-.tw-ads{padding:18px 0 4px}.tw-ad-h{font:600 12.5px var(--f-head);color:var(--ink-2);margin:0 0 8px}
-.tw-ad-box{position:relative}
-.tw-ad-vp{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;border-radius:16px;box-shadow:var(--shadow)}.tw-ad-vp::-webkit-scrollbar{display:none}
-.tw-ad{flex:0 0 100%;scroll-snap-align:start;min-height:150px;aspect-ratio:3/1;max-height:210px;display:flex;align-items:flex-end;position:relative;color:#fff;text-decoration:none}
-.tw-ad-t{display:grid;gap:2px;padding:26px 18px 14px;width:100%;background:linear-gradient(0deg,rgba(0,0,0,.62),transparent)}
 .tw-ad-t b{font:700 clamp(16px,3.4vw,22px) var(--f-head)}.tw-ad-t small{font-size:13.5px}
-.tw-ad-tag{position:absolute;top:8px;right:10px;font-size:11px;background:rgba(0,0,0,.45);border-radius:6px;padding:1px 7px}
-.tw-ad-a{position:absolute;top:50%;transform:translateY(-50%);width:36px;height:36px;border-radius:50%;background:var(--card);color:var(--deep);border:1px solid var(--line);box-shadow:var(--shadow);font-size:20px;display:grid;place-items:center;z-index:2}
-.tw-ad-a.l{left:8px}.tw-ad-a.r{right:8px}
-.tw-ad-dots{display:flex;gap:6px;justify-content:center;margin-top:8px}
-.tw-ad-dots button{width:8px;height:8px;border-radius:8px;background:var(--line);padding:0;transition:width .2s}.tw-ad-dots button.on{background:var(--orange);width:22px}
 #twShopDlg{max-width:620px;width:calc(100% - 24px);border:0;border-radius:16px;padding:0;background:var(--card);color:inherit}
 #twShopDlg::backdrop{background:rgba(0,0,0,.45)}
 .tw-sh{padding:16px 18px 20px}.tw-sh-h{display:flex;justify-content:space-between;align-items:center}.tw-sh h3{margin:12px 0 8px;font-size:15px}
@@ -496,6 +486,35 @@ dialog{margin:auto}                         /* ตัวรีเซ็ต *{mar
 .nm[data-fx=vx1]{background-image:linear-gradient(90deg,#FFD700,#fff6b0,#FF8A00,#FFD700)}
 .nm[data-fx=vx2]{background-image:linear-gradient(90deg,#C1121F,#FF8A00,#FFF3B0,#C1121F)}
 @media (prefers-reduced-motion:reduce){[data-fr=sf1]::before,[data-fr=sf2]::before,[data-fr=sf4]::before,[data-fr=vf1]::before,[data-fr=vf2]::before,.nm[data-fx=sx2],.nm[data-fx=vx1],.nm[data-fx=vx2]{animation:none!important}}
+
+.tw-ads{padding:20px 0 8px}.tw-ad-box{position:relative}
+.tw-ad-vp{position:relative;display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;-webkit-overflow-scrolling:touch;overscroll-behavior-x:contain;padding:2px 0 8px}.tw-ad-vp::-webkit-scrollbar{display:none}
+.tw-ad{flex:0 0 100%;scroll-snap-align:center;position:relative;display:flex;align-items:center;min-height:240px;border-radius:22px;overflow:hidden;color:#fff;text-decoration:none;isolation:isolate;box-shadow:0 12px 30px -14px rgba(15,42,61,.5);transition:transform .25s}
+.tw-ad:hover{transform:translateY(-2px)}
+.tw-ad::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,rgba(0,0,0,.6) 0%,rgba(0,0,0,.25) 58%,transparent 100%)}
+.tw-ad-em{position:absolute;right:5%;top:50%;transform:translateY(-50%);font-size:clamp(90px,14vw,170px);line-height:1;filter:drop-shadow(0 8px 16px rgba(0,0,0,.25));z-index:-1}
+.tw-ad-t{display:grid;gap:10px;padding:28px clamp(20px,5vw,56px);max-width:min(640px,78%);text-shadow:0 2px 12px rgba(0,0,0,.45)}
+.tw-ad-t b{font:800 clamp(20px,3.6vw,38px)/1.2 var(--f-head)}.tw-ad-t small{font-size:clamp(13px,1.8vw,17px);line-height:1.5}
+.tw-ad-cta{justify-self:start;background:#fff;color:#0F2A3D;border-radius:999px;font:700 14px var(--f-head);padding:9px 20px;text-shadow:none;box-shadow:0 4px 14px rgba(0,0,0,.25)}
+.tw-ad-tag{position:absolute;top:12px;right:14px;font-size:11px;background:rgba(0,0,0,.4);border-radius:6px;padding:2px 8px}
+.tw-ad-a{position:absolute;top:50%;transform:translateY(-50%);width:44px;height:44px;border-radius:50%;background:rgba(255,255,255,.94);color:#0F2A3D;border:0;box-shadow:0 4px 14px rgba(0,0,0,.28);font-size:24px;display:none;place-items:center;z-index:3}
+.tw-ad-a.l{left:-14px}.tw-ad-a.r{right:-14px}
+@media (hover:hover) and (min-width:760px){.tw-ad-a:not([hidden]){display:grid}}
+.tw-ad-dots{display:flex;gap:6px;justify-content:center;margin-top:10px}
+.tw-ad-dots button{position:relative;width:8px;height:8px;border-radius:8px;background:var(--line);padding:0;overflow:hidden;transition:width .25s}
+.tw-ad-dots button.on{width:34px;background:var(--orange-m)}
+.tw-ad-dots button.on::after{content:"";position:absolute;inset:0;background:var(--orange);transform-origin:left;animation:twFill 5s linear forwards}
+.tw-ad-dots.pause button.on::after{animation:none;transform:scaleX(1)}
+@keyframes twFill{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+@media (prefers-reduced-motion:reduce){.tw-ad-dots button.on::after{animation:none;transform:scaleX(1)}}
+@media (max-width:640px){.tw-ads{padding-top:14px}.tw-ad-vp{gap:10px}.tw-ad{flex-basis:88%;min-height:190px;border-radius:18px}.tw-ad-t{max-width:72%;padding:18px;gap:8px}.tw-ad-em{font-size:84px;right:4%}.tw-ad-cta{font-size:13px;padding:7px 16px}}
+.tw-live{display:flex;align-items:center;gap:14px;background:linear-gradient(135deg,#0f9d58,#34c759);color:#fff;border-radius:16px;padding:16px 20px;margin:8px 0 12px}
+.tw-live b{font:800 44px/1 var(--f-head);display:block}.tw-live small{font-size:13.5px}
+.tw-dot{width:14px;height:14px;border-radius:50%;background:#fff;animation:twPulse 1.8s infinite;flex:none}
+@keyframes twPulse{0%{box-shadow:0 0 0 0 rgba(255,255,255,.7)}70%,100%{box-shadow:0 0 0 12px rgba(255,255,255,0)}}
+.tw-sg{display:grid;grid-template-columns:repeat(auto-fill,minmax(128px,1fr));gap:10px}
+.tw-sc{background:var(--bg-soft);border:1px solid var(--line);border-radius:12px;padding:12px}.tw-sc b{display:block;font:700 24px var(--f-head);color:var(--orange)}.tw-sc small{color:var(--ink-2);font-size:12.5px}
+.tw-who{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}.tw-who span{background:var(--orange-l);border:1px solid var(--orange-m);border-radius:999px;font-size:12.5px;padding:2px 10px}
 </style>
 </head>
 
@@ -595,7 +614,6 @@ dialog{margin:auto}                         /* ตัวรีเซ็ต *{mar
 
 <!-- ===================== โฆษณา (แถบเลื่อน) ===================== -->
 <section class="tw-ads" id="twAds" aria-label="โฆษณาและประชาสัมพันธ์"><div class="wrap">
-  <div class="tw-ad-h">📢 โฆษณา / ประชาสัมพันธ์</div>
   <div class="tw-ad-box"><button class="tw-ad-a l" type="button" data-adn="-1" aria-label="ก่อนหน้า">‹</button><div class="tw-ad-vp" id="twAdVp"></div><button class="tw-ad-a r" type="button" data-adn="1" aria-label="ถัดไป">›</button></div>
   <div class="tw-ad-dots" id="twAdDots"></div>
 </div></section>
@@ -709,7 +727,11 @@ dialog{margin:auto}                         /* ตัวรีเซ็ต *{mar
         <button class="btn btn-ghost" id="admOut" type="button">ออกจากโหมดแอดมิน</button>
       </div>
 
-      <div class="adm-sec">
+      <div class="adm-sec" id="twStat"><h2>📊 สถานะเว็บไซต์ <small class="hint" id="twStatT"></small></h2>
+        <div class="tw-live"><span class="tw-dot"></span><div><b id="twOn">0</b><small>คนออนไลน์ตอนนี้ (สมาชิกที่เปิดเว็บอยู่ใน 2.5 นาทีล่าสุด)</small></div></div>
+        <div class="tw-sg" id="twSg"></div><div class="tw-who" id="twWho"></div></div>
+      
+<div class="adm-sec">
         <h2>เพิ่มคำสั่งทางการ (แสดงให้ทุกคนเห็น)</h2>
         <form id="offForm" class="adm-form" novalidate>
           <div class="field full"><label for="oName">ชื่อคำสั่ง</label><input id="oName" maxlength="80" required></div>
@@ -726,7 +748,8 @@ dialog{margin:auto}                         /* ตัวรีเซ็ต *{mar
         <form id="adForm" class="adm-form" novalidate>
           <div class="field"><label for="adT">หัวข้อโฆษณา</label><input id="adT" maxlength="60"></div>
           <div class="field"><label for="adL">ลิงก์ปลายทาง (https://...)</label><input id="adL" maxlength="300" inputmode="url"></div>
-          <div class="field full"><label for="adD">ข้อความสั้น ๆ (ไม่บังคับ)</label><input id="adD" maxlength="100"></div>
+          <div class="field"><label for="adD">ข้อความสั้น ๆ (ไม่บังคับ)</label><input id="adD" maxlength="100"></div>
+          <div class="field"><label for="adB">ข้อความบนปุ่ม (ไม่บังคับ)</label><input id="adB" maxlength="24" placeholder="เช่น สั่งซื้อเลย"></div>
           <div class="field full"><label for="adI">รูปแบนเนอร์ (แนะนำ 1200×400 ไม่ใส่ก็ได้)</label><input id="adI" type="file" accept="image/*"></div>
           <div class="full"><button class="btn btn-primary" type="submit">เพิ่มโฆษณา</button></div>
         </form><div id="adList"></div></div>
@@ -2483,7 +2506,7 @@ backend.init(onAuth).catch(e=>{console.error('[TechWhale] backend.init',e);authR
 /* ===================== ส่วนเสริม: ยศ · แต้ม · ร้านแลกแต้ม · แอดมินแบ่งหน้า · โฆษณา ===================== */
 var TW_RANKS=[[0,'🐟','ลูกวาฬ'],[30,'🐬','โลมาน้อย'],[100,'🦈','ฉลามนักคิด'],[250,'🐋','วาฬเงิน'],[500,'🐳','วาฬทอง'],[1000,'🐉','ตำนานเทควาฬ']];
 var TWS={}, mPg=1, mQ='', mF='all', twAdsData=null, twAdI=0, twAdPause=0;
-var TW_DEF_ADS=[{g:'linear-gradient(120deg,#FF6B00,#FFA24D)',t:'✍️ สร้างคำสั่งลงส่วนกลาง รับ 10 แต้มต่อครั้ง',d:'แอดมินอนุมัติแล้วได้แต้มทันที สะสมไว้แลกของตกแต่ง',a:'#profile'},{g:'linear-gradient(120deg,#2F86D6,#12B5CB)',t:'🎁 ร้านแลกแต้ม',d:'กรอบรูป · พื้นหลัง · เอฟเฟกต์ชื่อ แลกได้ด้วยแต้มสะสม',a:'shop'},{g:'linear-gradient(120deg,#7b4fe0,#C1121F)',t:'📢 ลงโฆษณากับ TechWhale',d:'ติดต่อแอดมินผ่านเพจ Facebook',a:'#fbpage'}];
+var TW_DEF_ADS=[{g:'linear-gradient(120deg,#FF6B00,#FFA24D)',e:'✍️',b:'เริ่มสร้างคำสั่ง',t:'สร้างคำสั่งลงส่วนกลาง รับ 10 แต้มต่อครั้ง',d:'แอดมินอนุมัติแล้วได้แต้มทันที สะสมไว้แลกของตกแต่ง',a:'#profile'},{g:'linear-gradient(120deg,#2F86D6,#12B5CB)',e:'🎁',b:'เปิดร้านแลกแต้ม',t:'ร้านแลกแต้ม',d:'กรอบรูป · พื้นหลัง · เอฟเฟกต์ชื่อ แลกได้ด้วยแต้มสะสม',a:'shop'},{g:'linear-gradient(120deg,#7b4fe0,#C1121F)',e:'📢',b:'ติดต่อแอดมิน',t:'ลงโฆษณากับ TechWhale',d:'ติดต่อแอดมินผ่านเพจ Facebook',a:'#fbpage'}];
 (function(){
   const G={frame:FRAMES,banner:BNS,fx:FXS};
   [['frame','sf1','🔥 เปลวส้ม',1,30],['frame','sf2','❄️ น้ำแข็ง',1,50],['frame','sf3','🌸 ซากุระ',0,50],['frame','sf4','💚 นีออน',1,80],['frame','sf5','🥇 ทองคำ',0,100],['banner','sb1','🌅 อรุณรุ่ง',0,40],['banner','sb2','🌌 กาแล็กซี่',1,100],['fx','sx1','💎 ฟ้าเรืองแสง',0,40],['fx','sx2','✨ ทองประกาย',1,80]].forEach(([t,id,n,a,c])=>{TWS[id]={t,n,c};G[t].push([id,n,a,1])});
@@ -2513,7 +2536,7 @@ function twAdminRank(){
   b.innerHTML='<span class="tw-rk adm">🛡 '+(user&&(user.email||'').toLowerCase()===ADMIN_EMAIL?'ยศ: แอดมินสูงสุด':'ยศ: ผู้ดูแลระบบ')+'</span>'+(user?'<span class="tw-rk">⭐ '+twBal()+' แต้ม</span>':'');
 }
 function renderProfile(){ renderProfile0(); socialProfile(); twProfile() }
-function renderAdmin(){ renderAdmin0(); renderAdm2(); twAdminRank(); twAdList() }
+function renderAdmin(){ renderAdmin0(); renderAdm2(); twAdminRank(); twAdList(); try{ twStatPaint() }catch(_){} }
 (function(){ const o=loadComm; loadComm=async function(){ const r=await o.apply(this,arguments); try{ twProfile(); if(isAdmin) paintMembers() }catch(_){} return r } })();
 
 /* ---- ร้านแลกแต้ม ---- */
@@ -2555,6 +2578,7 @@ document.addEventListener('click',e=>{
 
 /* ---- แอดมิน: รายชื่อสมาชิกแบ่งหน้า + ค้นหา + ยศ/แต้ม ---- */
 function paintMembers(){
+  try{ twStatPaint() }catch(_){}
   const box=$('#admMembers'); if(!box||!USE_FB) return;
   if(!user){ box.innerHTML='<p class="hint">เข้าสู่ระบบด้วยบัญชีแอดมิน ('+ADMIN_EMAIL+') ก่อน เพื่อดูรายชื่อสมาชิกจาก Firestore</p>'; return }
   if(memErr){ box.innerHTML='<p class="hint">โหลดรายชื่อสมาชิกไม่ได้ ('+esc(memErr)+') — ตรวจว่าเข้าสู่ระบบด้วยบัญชีแอดมินและอัปเดต Firestore Rules แล้ว</p>'; return }
@@ -2571,7 +2595,7 @@ function paintMembers(){
   const PV={'google.com':'Google','password':'อีเมล/รหัสผ่าน'};
   $('#mInfo').innerHTML='<b>สมาชิกทั้งหมด '+all.length+' คน</b>'+(a.length!==all.length?' · พบ '+a.length+' คน':'')+' · หน้า '+mPg+'/'+N+' · ซิงค์สดจาก Cloud Firestore';
   $('#mList').innerHTML=a.length?a.slice((mPg-1)*PER,mPg*PER).map(x=>{ const pid=pidOf({uid:x.uid});
-    return '<div class="adm-row"><div><b>'+esc(x.displayName||'(ยังไม่มีชื่อ)')+'</b> '+twRankHTML(pid,x.email,adm(x),vipSet[x.uid])+
+    return '<div class="adm-row"><div><b>'+esc(x.displayName||'(ยังไม่มีชื่อ)')+'</b> '+(Date.now()-tsMs(x.lastSeen)<150000?'<span class="tw-rk" style="background:#e6f7ec;color:#0f7a3d;border-color:#9fdcb4">🟢 ออนไลน์</span> ':'')+twRankHTML(pid,x.email,adm(x),vipSet[x.uid])+
     '<div class="hint">'+esc(x.email||('uid: '+String(x.uid).slice(0,8)+' · ยังไม่ได้ล็อกอินหลังอัปเดต'))+(x.provider?' · '+esc(PV[x.provider]||x.provider):'')+'</div>'+
     '<div class="hint">สมัคร '+esc(fmtT(x.createdAt))+' · เข้าล่าสุด '+esc(fmtT(x.lastSeen))+' · ⭐ สะสม '+twEarned(pid)+' แต้ม ('+twPosts(pid)+' คำสั่ง)</div></div><div>'+vipBtn(x.uid,x.displayName)+'</div></div>' }).join(''):'<p class="hint">ไม่พบสมาชิกที่ตรงกับการค้นหา</p>';
   const pg=[]; for(let i=1;i<=N;i++) if(i===1||i===N||Math.abs(i-mPg)<=1) pg.push(i); 
@@ -2584,14 +2608,14 @@ function paintMembers(){
 function twAdsRender(){
   const vp=$('#twAdVp'); if(!vp) return; const L=(twAdsData&&twAdsData.length)?twAdsData:TW_DEF_ADS;
   vp.innerHTML=L.map((x,i)=>{
-    const l=x.l&&/^https?:\/\//i.test(x.l)?x.l:(x.a&&x.a!=='shop'?x.a:'#'), ext=/^https?:/i.test(l);
+    const l=x.l&&/^https?:\/\//i.test(x.l)?x.l:(x.a&&x.a!=='shop'?x.a:'#'), ext=/^https?:/i.test(l), cta=x.b||((x.l||x.a)?'ดูเพิ่มเติม':'');
     const bg=x.img&&avOK(x.img)?'url("'+x.img+'") center/cover':(x.g||'linear-gradient(120deg,#FF6B00,#FFA24D)');
-    return '<a class="tw-ad" href="'+esc(l)+'"'+(ext?' target="_blank" rel="noopener sponsored"':'')+(x.a==='shop'?' data-shop="1"':'')+' style="background:'+esc(bg)+'" aria-label="โฆษณาที่ '+(i+1)+'"><span class="tw-ad-tag">โฆษณา</span><span class="tw-ad-t"><b>'+esc(x.t||'')+'</b>'+(x.d?'<small>'+esc(x.d)+'</small>':'')+'</span></a>';
+    return '<a class="tw-ad" href="'+esc(l)+'"'+(ext?' target="_blank" rel="noopener sponsored"':'')+(x.a==='shop'?' data-shop="1"':'')+' style="background:'+esc(bg)+'" aria-label="โฆษณาที่ '+(i+1)+': '+esc(x.t||'')+'">'+(x.e?'<span class="tw-ad-em" aria-hidden="true">'+x.e+'</span>':'')+'<span class="tw-ad-tag">โฆษณา</span><span class="tw-ad-t"><b>'+esc(x.t||'')+'</b>'+(x.d?'<small>'+esc(x.d)+'</small>':'')+(cta?'<span class="tw-ad-cta">'+esc(cta)+' →</span>':'')+'</span></a>';
   }).join('');
   $('#twAdDots').innerHTML=L.length>1?L.map((_,i)=>'<button type="button" data-ad="'+i+'" aria-label="ไปโฆษณาที่ '+(i+1)+'"'+(i?'':' class="on"')+'></button>').join(''):'';
   document.querySelectorAll('.tw-ad-a').forEach(b=>b.hidden=L.length<2); twAdI=0; vp.scrollLeft=0;
 }
-function twAdGo(i){ const vp=$('#twAdVp'), n=vp.children.length; if(!n) return; i=(i+n)%n; vp.scrollTo({left:i*vp.clientWidth,behavior:'smooth'}) }
+function twAdGo(i){ const vp=$('#twAdVp'), c=[...vp.children], n=c.length; if(!n) return; const s=c[(i+n)%n]; vp.scrollTo({left:Math.max(0,s.offsetLeft-(vp.clientWidth-s.offsetWidth)/2),behavior:'smooth'}) }
 async function twAdsLoad(t){
   t=t||0;
   try{ if(USE_FB&&!(FB&&FB.db)){ if(t<12) setTimeout(()=>twAdsLoad(t+1),700); return }
@@ -2604,24 +2628,41 @@ function twAdList(){
 }
 (function(){
   const S=$('#twAds'), vp=$('#twAdVp'); if(!S) return;
-  vp.addEventListener('scroll',()=>{ const i=Math.round(vp.scrollLeft/(vp.clientWidth||1)); if(i!==twAdI){ twAdI=i; document.querySelectorAll('#twAdDots button').forEach((b,k)=>b.classList.toggle('on',k===i)) } },{passive:true});
-  ['mouseenter','focusin','touchstart'].forEach(ev=>S.addEventListener(ev,()=>{ twAdPause=Date.now()+8000 },{passive:true}));
+  vp.addEventListener('scroll',()=>{ const mid=vp.scrollLeft+vp.clientWidth/2; let b=0,bd=1e9; [...vp.children].forEach((s,k)=>{ const d=Math.abs(s.offsetLeft+s.offsetWidth/2-mid); if(d<bd){ bd=d; b=k } });
+    if(b!==twAdI){ twAdI=b; document.querySelectorAll('#twAdDots button').forEach((x,k)=>x.classList.toggle('on',k===b)) } },{passive:true});
+  const P=on=>$('#twAdDots').classList.toggle('pause',!!on); let pt;
+  S.addEventListener('mouseenter',()=>P(1)); S.addEventListener('mouseleave',()=>P(0)); S.addEventListener('focusin',()=>P(1)); S.addEventListener('focusout',()=>P(0));
+  S.addEventListener('touchstart',()=>{ clearTimeout(pt); P(1) },{passive:true}); S.addEventListener('touchend',()=>{ pt=setTimeout(()=>P(0),3500) },{passive:true});
+  $('#twAdDots').addEventListener('animationend',e=>{ if(e.animationName==='twFill') twAdGo(twAdI+1) });
   S.addEventListener('click',e=>{ const d=e.target.closest('[data-ad]'), n=e.target.closest('[data-adn]'), s=e.target.closest('a[data-shop]');
     if(d) twAdGo(+d.dataset.ad); else if(n) twAdGo(twAdI+(+n.dataset.adn)); else if(s){ e.preventDefault(); twShopOpen() } });
-  if(!matchMedia('(prefers-reduced-motion:reduce)').matches) setInterval(()=>{ if(Date.now()<twAdPause||document.hidden||S.hidden||vp.children.length<2) return; twAdGo(twAdI+1) },5000);
   const vis=()=>{ S.hidden=/^#(profile|admin|community|u\/)/.test(location.hash) }; addEventListener('hashchange',vis); vis();
   twAdsRender();
   $('#adForm').addEventListener('submit',async e=>{ e.preventDefault(); if(!isAdmin){ toast('ต้องเป็นแอดมิน'); return }
-    const t=$('#adT').value.trim(), l=$('#adL').value.trim(), d=$('#adD').value.trim(), f=$('#adI').files[0];
+    const t=$('#adT').value.trim(), l=$('#adL').value.trim(), d=$('#adD').value.trim(), bt=$('#adB').value.trim(), f=$('#adI').files[0];
     if(!t){ toast('ใส่หัวข้อโฆษณาก่อน'); return } if(l&&!/^https?:\/\//i.test(l)){ toast('ลิงก์ต้องขึ้นต้นด้วย https://'); return }
     let img=''; if(f){ try{ img=await imgToData(f,1200,400,.78,true) }catch(_){ toast('อัปโหลดรูปไม่สำเร็จ'); return } }
     const id='a'+Date.now().toString(36);
-    try{ await SH.set('ads',id,{id,t,l,d,img,ts:Date.now()}); e.target.reset(); toast('เพิ่มโฆษณาแล้ว'); twAdsLoad() }catch(_){ toast('บันทึกไม่ได้ — ต้องเพิ่มกฎ Firestore ของ ads ก่อน') } });
+    try{ await SH.set('ads',id,{id,t,l,d,b:bt,img,ts:Date.now()}); e.target.reset(); toast('เพิ่มโฆษณาแล้ว'); twAdsLoad() }catch(_){ toast('บันทึกไม่ได้ — ต้องเพิ่มกฎ Firestore ของ ads ก่อน') } });
   $('#adList').addEventListener('click',async e=>{ const b=e.target.closest('[data-addel]'); if(!b||!confirm('ลบโฆษณานี้ใช่หรือไม่')) return;
     try{ await SH.del('ads',b.dataset.addel); toast('ลบแล้ว'); twAdsLoad() }catch(_){ toast('ลบไม่สำเร็จ') } });
 })();
 function socialReady(){ officialWatch(); syncPub(); loadComm(); pendBadge(); chatRestart(); supWatch(); if(isAdmin) admSupStart(); twAdsLoad() }
 twAdsLoad();
+
+/* ---- แอดมิน: สถานะเว็บ + คนออนไลน์ (นับสมาชิกที่ lastSeen ภายใน 2.5 นาที) ---- */
+function twStatPaint(){
+  const g=$('#twSg'); if(!g||!isAdmin) return;
+  const now=Date.now(), ls=x=>tsMs(x.lastSeen), on=memList.filter(x=>now-ls(x)<150000), c=(n,l)=>'<div class="tw-sc"><b>'+n+'</b><small>'+l+'</small></div>';
+  let pc=0,sw=0,cn=0,vn=0; try{ pc=pendN; sw=supWait; cn=(comm||[]).length; vn=Object.keys(vipSet).length }catch(_){}
+  $('#twOn').textContent=on.length;
+  g.innerHTML=c(memList.filter(x=>now-ls(x)<900000).length,'ออนไลน์ใน 15 นาที')+c(memList.filter(x=>now-ls(x)<86400000).length,'เข้าใช้ใน 24 ชม.')+c(memList.length,'สมาชิกทั้งหมด')+c(vn,'👑 สมาชิก VIP')+c(pc,'คำสั่งรออนุมัติ')+c(cn,'คำสั่งในส่วนกลาง')+c(sw,'แชทรอตอบ');
+  $('#twWho').innerHTML=on.slice(0,15).map(x=>'<span>🟢 '+esc(x.displayName||x.email||'สมาชิก')+'</span>').join('')+(on.length>15?'<span>+'+(on.length-15)+' คน</span>':'');
+  $('#twStatT').textContent='อัปเดต '+new Date().toLocaleTimeString('th-TH',{hour:'2-digit',minute:'2-digit',second:'2-digit'});
+}
+function twBeat(){ try{ if(!USE_FB||!user||!FB||!FB.db||document.hidden) return; FB.db.collection('users').doc(user.uid).set({lastSeen:firebase.firestore.FieldValue.serverTimestamp()},{merge:true}).catch(()=>{}) }catch(_){} }
+setInterval(twBeat,60000); setInterval(()=>{ try{ twStatPaint() }catch(_){} },15000); setTimeout(twBeat,8000);
+document.addEventListener('visibilitychange',()=>{ if(!document.hidden) twBeat() });
 </script>
 </body>
 </html>
