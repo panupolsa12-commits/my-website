@@ -1149,6 +1149,16 @@ const ERR = {
   'auth/weak-password':'รหัสผ่านง่ายเกินไป ใช้อย่างน้อย 8 ตัวอักษร',
   'auth/too-many-requests':'ลองหลายครั้งเกินไป กรุณารอสักครู่',
   'auth/network-request-failed':'เชื่อมต่อเครือข่ายไม่ได้',
+  'auth/operation-not-allowed':'ยังไม่ได้เปิดวิธีเข้าสู่ระบบนี้ใน Firebase (Authentication → Sign-in method)',
+  'auth/unauthorized-domain':'โดเมนเว็บนี้ยังไม่ได้เพิ่มใน Firebase (Authentication → Settings → Authorized domains)',
+  'auth/user-disabled':'บัญชีนี้ถูกระงับการใช้งาน',
+  'auth/popup-blocked':'เบราว์เซอร์บล็อกหน้าต่างล็อกอิน กรุณาอนุญาต popup แล้วลองใหม่',
+  'auth/cancelled-popup-request':'ยกเลิกการเข้าสู่ระบบ',
+  'auth/account-exists-with-different-credential':'อีเมลนี้สมัครไว้ด้วยวิธีอื่นแล้ว ลองกดปุ่ม Google หรือใช้ "ลืมรหัสผ่าน"',
+  'auth/invalid-api-key':'apiKey ของ Firebase ไม่ถูกต้อง',
+  'auth/api-key-not-valid.-please-pass-a-valid-api-key.':'apiKey ของ Firebase ไม่ถูกต้อง',
+  'auth/configuration-not-found':'ยังไม่ได้เปิดใช้ Authentication ในโปรเจกต์ Firebase',
+  'auth/internal-error':'ระบบ Firebase ขัดข้องชั่วคราว ลองใหม่อีกครั้ง',
   'auth/popup-closed-by-user':'ปิดหน้าต่างเข้าสู่ระบบก่อนเสร็จสิ้น',
   'local/exists':'อีเมลนี้ถูกใช้สมัครไว้แล้ว',
   'local/invalid':'อีเมลหรือรหัสผ่านไม่ถูกต้อง',
@@ -1192,10 +1202,12 @@ const Local = {
 /* --- ระบบจริง: Firebase Authentication + Firestore --- */
 const FB = {
   async init(cb){
-    const add=src=>new Promise((ok,no)=>{const s=document.createElement('script');s.src=src;s.onload=ok;s.onerror=no;document.head.appendChild(s)});
-    const b='https://www.gstatic.com/firebasejs/10.12.2/firebase-';
-    await add(b+'app-compat.js');
-    await Promise.all([add(b+'auth-compat.js'),add(b+'firestore-compat.js')]);
+    /* โหลด Firebase SDK: ลองหลายแหล่ง (gstatic → jsdelivr → unpkg) เผื่อบางเครือข่าย/ส่วนขยายบล็อกแหล่งใดแหล่งหนึ่ง */
+    const V='10.12.2', SRC=n=>['https://www.gstatic.com/firebasejs/'+V+'/firebase-'+n+'-compat.js','https://cdn.jsdelivr.net/npm/firebase@'+V+'/firebase-'+n+'-compat.js','https://unpkg.com/firebase@'+V+'/firebase-'+n+'-compat.js'];
+    const one=src=>new Promise((ok,no)=>{const s=document.createElement('script');s.src=src;s.onload=ok;s.onerror=()=>{s.remove();no(new Error('โหลดไม่ได้: '+src))};document.head.appendChild(s)});
+    const add=async n=>{ let last; for(const u of SRC(n)){ try{ await one(u); return }catch(e){ last=e; console.warn('[TechWhale]',e.message) } } throw last };
+    await add('app');
+    await Promise.all([add('auth'),add('firestore')]);
     firebase.initializeApp(FIREBASE_CONFIG);
     this.a=firebase.auth(); this.db=firebase.firestore(); this.cb=cb;
     this.a.setPersistence(firebase.auth.Auth.Persistence.LOCAL).catch(()=>{});   // จำการเข้าสู่ระบบถาวรในเบราว์เซอร์
@@ -1238,7 +1250,7 @@ function persistAll(){ const r=persistAll0(); try{syncPub()}catch(_){} return r 
 function persistAll0(){
   if(!user){ save(K.fav,[...favs]); save(K.mine,mine); return Promise.resolve() }
   if(!canSave){ toast('ยังซิงค์กับบัญชีไม่ได้ ลองรีเฟรชหน้านี้'); return Promise.resolve() }
-  return backend.saveData(user.uid,{favs:[...favs],mine,profile}).catch(e=>{ console.error('[TechWhale] saveData',e); const c=e&&e.code||''; toast(c==='permission-denied'?'บันทึกไม่สำเร็จ: Firestore Rules ไม่อนุญาตให้เขียน users/{uid}':c==='invalid-argument'||/size|exceed/i.test((e&&e.message)||'')?'บันทึกไม่สำเร็จ: ข้อมูล/รูปใหญ่เกินไป (จำกัด 1MB) ลองลดขนาดรูป':'บันทึกลงบัญชีไม่สำเร็จ ลองใหม่อีกครั้ง'+(c?' ('+c+')':'')) });
+  return backend.saveData(user.uid,{favs:[...favs],mine,profile}).catch(e=>{ toast('บันทึกลงบัญชีไม่สำเร็จ'+fbWhy(e)) });
 }
 async function onAuth(u){
   const my=++authSeq; if(u) u.pid=pidOf(u);
@@ -1475,7 +1487,13 @@ async function submitAuth(e){
     if(authMode==='up') await backend.signUp(email,pw,(name||email.split('@')[0]).slice(0,40));
     else await backend.signIn(email,pw);
     save('tw_lastEmail',email); $('#authForm').reset(); $('#authDlg').close(); toast(authMode==='up'?'สมัครสมาชิกสำเร็จ':'เข้าสู่ระบบแล้ว');
-  }catch(ex){ err.textContent=ERR[ex&&ex.code]||'เกิดข้อผิดพลาด ลองใหม่อีกครั้ง' }
+  }catch(ex){
+    console.error('[TechWhale] auth',ex);
+    const c=ex&&ex.code||'';
+    if(c==='auth/email-already-in-use'){ setAuthMode('in'); err.textContent='อีเมลนี้สมัครไว้แล้ว — สลับมาที่ \"เข้าสู่ระบบ\" ให้แล้ว ใส่รหัสผ่านเดิมได้เลย (ถ้าเคยสมัครด้วย Google ให้กดปุ่ม Google หรือ \"ลืมรหัสผ่าน\")'; return }
+    if(c==='auth/invalid-credential'||c==='auth/wrong-password'||c==='auth/user-not-found'){ err.textContent='อีเมลหรือรหัสผ่านไม่ถูกต้อง — ถ้าเคยสมัครด้วยปุ่ม Google ให้กดปุ่ม Google หรือกด \"ลืมรหัสผ่าน\" เพื่อตั้งรหัสผ่านใหม่' ; return }
+    err.textContent=(ERR[c]||'เกิดข้อผิดพลาด ลองใหม่อีกครั้ง')+(ERR[c]?'':(c?' ('+c+')':''));
+  }
   finally{ btn.disabled=false }
 }
 function bindAuth(){
@@ -1486,7 +1504,7 @@ function bindAuth(){
   $('#tabUp').addEventListener('click',()=>setAuthMode('up'));
   $('#authForm').addEventListener('submit',submitAuth);
   $('#gBtn').addEventListener('click',async()=>{
-    try{ await backend.google(); $('#authDlg').close() }catch(ex){ $('#aErr').textContent=ERR[ex&&ex.code]||'เข้าสู่ระบบด้วย Google ไม่สำเร็จ' }
+    try{ await backend.google(); $('#authDlg').close() }catch(ex){ console.error('[TechWhale] google',ex); $('#aErr').textContent=ERR[ex&&ex.code]||('เข้าสู่ระบบด้วย Google ไม่สำเร็จ'+(ex&&ex.code?' ('+ex.code+')':'')) }
   });
   $('#forgot').addEventListener('click',async()=>{
     const email=$('#aEmail').value.trim();
@@ -1916,6 +1934,13 @@ function bindWhale(){
    คอลเลกชัน: users (โปรไฟล์สมาชิก/หน้าแอดมิน), pubusers, follows, likes, posts, chat
    กฎ Firestore ที่แนะนำ: pubusers/follows/likes เขียนได้เฉพาะเจ้าของ (docId ขึ้นต้นด้วย uid), posts อ่านได้เมื่อ status=='approved' หรือเป็นเจ้าของ,
    สร้างได้เฉพาะ status=='pending', แก้ status ได้เฉพาะบัญชีที่มี custom claim admin==true (รหัสแอดมินหน้าเว็บเป็นแค่ด่านหน้าจอ ไม่ปลอดภัยพอสำหรับระบบจริง) */
+const fbWhy=e=>{ const c=(e&&e.code)||''; console.error('[TechWhale] Firestore',e);
+  if(c==='permission-denied') return ' — Firestore Rules ไม่อนุญาต (ต้องเผยแพร่ Rules ใหม่ที่แนบไป / ตรวจว่าล็อกอินอยู่)';
+  if(c==='unauthenticated') return ' — ยังไม่ได้ล็อกอิน';
+  if(c==='unavailable') return ' — เชื่อมต่อ Firestore ไม่ได้ (ตรวจอินเทอร์เน็ต)';
+  if(c==='not-found'||/database.*(not|exist)/i.test((e&&e.message)||'')) return ' — ยังไม่ได้สร้าง Firestore Database ในโปรเจกต์';
+  if(c==='invalid-argument'||/exceed|size/i.test((e&&e.message)||'')) return ' — ข้อมูล/รูปใหญ่เกินไป (จำกัด 1MB ต่อเอกสาร)';
+  return c?' ('+c+')':'' };
 const bus=c=>window.dispatchEvent(new CustomEvent('tw-sh',{detail:c}));
 const LS={
   all(c){return load('tw_s_'+c,{})},
@@ -1961,7 +1986,7 @@ function syncPub(){
   if(!user||!canSave) return;
   const d={name:user.name,avatar:profile.avatar||'',bio:profile.bio||'',frame:profile.frame||'',banner:profile.banner||'',bannerImg:profile.bannerImg||'',fx:profile.fx||''}, sig=JSON.stringify(d);
   if(sig===pubSig) return; pubSig=sig; pubs[user.pid]={...d,vip:myVip};
-  SH.set('pubusers',user.pid,{...d,ts:Date.now()}).catch(()=>{pubSig=''});
+  SH.set('pubusers',user.pid,{...d,ts:Date.now()}).catch(e=>{pubSig=''; console.error('[TechWhale] pubusers',e)});
 }
 function socialReady(){ officialWatch(); syncPub(); loadComm(); pendBadge(); chatRestart(); supWatch(); if(isAdmin) admSupStart() }
 
@@ -1969,7 +1994,7 @@ function socialReady(){ officialWatch(); syncPub(); loadComm(); pendBadge(); cha
 async function tog(col,p){
   if(needAuth('เข้าสู่ระบบก่อนจึงจะติดตามหรือกดไลก์ได้')||user.pid===p) return;
   const id=user.pid+'_'+p;
-  if(await SH.get(col,id)) await SH.del(col,id); else await SH.set(col,id,{a:user.pid,b:p,ts:Date.now()});
+  try{ if(await SH.get(col,id)) await SH.del(col,id); else await SH.set(col,id,{a:user.pid,b:p,ts:Date.now()}) }catch(ex){ toast('ทำรายการไม่สำเร็จ'+fbWhy(ex)) }
 }
 const rel=async p=>{const[fr,fg,lk]=await Promise.all([SH.list('follows',['b',p]),SH.list('follows',['a',p]),SH.list('likes',['b',p])]);return{fr,fg,lk,f:!!user&&fr.some(x=>x.a===user.pid),l:!!user&&lk.some(x=>x.a===user.pid)}};
 
@@ -2008,7 +2033,7 @@ async function myPostsPaint(){
 async function pubPost(t,p,c,o){
   const id='c'+Date.now().toString(36)+Math.random().toString(36).slice(2,5);
   try{ await SH.set('posts',id,{id,t,p,c,o,by:user.pid,name:user.name,status:'pending',ts:Date.now()}); toast('ส่งให้แอดมินตรวจสอบแล้ว จะแสดงในพื้นที่รวมเมื่ออนุมัติ'); renderProfile() }
-  catch(_){ toast('ส่งไม่สำเร็จ ลองใหม่อีกครั้ง') }
+  catch(ex){ toast('ส่งไม่สำเร็จ'+fbWhy(ex)) }
 }
 async function loadComm(){
   try{ comm=(await SH.list('posts',['status','approved'])).filter(x=>x.t&&x.p&&CATS[x.c]).sort((a,b)=>b.ts-a.ts); await Promise.all([...new Set(comm.map(x=>x.by))].map(getPub)) }catch(_){}
@@ -2106,7 +2131,7 @@ async function sendChat(e){
   const bk={sel:cmSel,img:cmImg,re:cmRe};
   inp.value=''; cmSel=null; cmImg=''; cmRe=null; cmAtt(); $('#cmEmoBox').hidden=true;
   try{ await SH.set('chat',id,m) }
-  catch(_){ toast('ส่งไม่สำเร็จ ลองใหม่อีกครั้ง'); inp.value=v; cmSel=bk.sel; cmImg=bk.img; cmRe=bk.re; cmAtt(); cmLast=0 }
+  catch(ex){ toast('ส่งไม่สำเร็จ'+fbWhy(ex)); inp.value=v; cmSel=bk.sel; cmImg=bk.img; cmRe=bk.re; cmAtt(); cmLast=0 }
 }
 function shPaint(){
   const q=$('#shQ').value.trim().toLowerCase(), rk=x=>x.own?2:favs.has(x.id)?1:0;
@@ -2212,7 +2237,7 @@ function supSend(e){
   if(Date.now()-supLast<1500){toast('ส่งเร็วเกินไป รอสักครู่');return} supLast=Date.now();
   const id='s'+Date.now().toString(36)+Math.random().toString(36).slice(2,5);
   inp.value=''; supWatch();
-  SH.set('support',id,{id,th:user.pid,from:'u',name:user.name,text:v.slice(0,300),ts:Date.now()}).catch(()=>{ inp.value=v; toast('ส่งไม่สำเร็จ ลองใหม่อีกครั้ง') });
+  SH.set('support',id,{id,th:user.pid,from:'u',name:user.name,text:v.slice(0,300),ts:Date.now()}).catch(ex=>{ inp.value=v; toast('ส่งไม่สำเร็จ'+fbWhy(ex)) });
 }
 function bindSupport(){
   const fab=$('#chatFab'), box=$('#chatBox');
@@ -2259,7 +2284,7 @@ function supReply(e){
   const inp=$('#supIn'), v=inp.value.trim(); if(!v) return;
   const id='s'+Date.now().toString(36)+Math.random().toString(36).slice(2,5);
   inp.value='';
-  SH.set('support',id,{id,th:supTh,from:'a',name:'แอดมิน',text:v.slice(0,500),ts:Date.now()}).catch(()=>{ inp.value=v; toast('ส่งไม่สำเร็จ (ต้องล็อกอินด้วยบัญชีแอดมินที่ Firebase)') });
+  SH.set('support',id,{id,th:supTh,from:'a',name:'แอดมิน',text:v.slice(0,500),ts:Date.now()}).catch(ex=>{ inp.value=v; toast('ส่งไม่สำเร็จ'+fbWhy(ex)+' (แอดมินต้องล็อกอินด้วยอีเมลแอดมินที่ยืนยันแล้ว)') });
 }
 
 function bindVipChat(){
