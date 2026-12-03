@@ -1128,6 +1128,7 @@ const vars = text=>[...new Set([...text.matchAll(/\[([^\]]+)\]/g)].map(m=>m[1]))
 const FIREBASE_CONFIG = { apiKey:'AIzaSyAfNRf7k-D59JYFR1t4NSX_WlZzRV2rXuA', authDomain:'techwhale-76e28.firebaseapp.com', projectId:'techwhale-76e28', storageBucket:'techwhale-76e28.firebasestorage.app', messagingSenderId:'677865337698', appId:'1:677865337698:web:98cf1ba3569947fbc9b23b', measurementId:'G-190FJTJ8HL' };
 const ADMIN_EMAIL = 'techwhale001@gmail.com';
 const USE_FB = !!(FIREBASE_CONFIG.apiKey && FIREBASE_CONFIG.projectId);
+console.info('[TechWhale] โหมด:',USE_FB?'Firebase (ซิงค์ออนไลน์)':'ทดสอบ (ไม่มี apiKey)');
 if(!USE_FB) console.warn('[TechWhale] FIREBASE_CONFIG.apiKey ว่าง จึงใช้โหมดทดสอบ — ใส่ apiKey/appId จริงเพื่อซิงค์สมาชิกกับ Firestore');
 const BASE_TITLE = document.title;
 let user = null, authSeq = 0, canSave = true, authReady = false;
@@ -1218,6 +1219,7 @@ const FB = {
     await this.db.runTransaction(async t=>{
       const sn=await t.get(ref);
       if(!sn.exists||!sn.data().createdAt) info.createdAt=ct;
+      if(!name&&sn.exists&&sn.data().displayName) info.displayName=sn.data().displayName;   // ไม่เอาชื่อเก่าจากเครื่องอื่นมาทับชื่อล่าสุดใน Firestore
       t.set(ref,info,{merge:true});
     });
   },
@@ -1225,7 +1227,7 @@ const FB = {
   async google(){ await this.a.signInWithPopup(new firebase.auth.GoogleAuthProvider()) },
   async reset(email){ await this.a.sendPasswordResetEmail(email) },
   async signOut(){ await this.a.signOut() },
-  async updateName(n){ await this.a.currentUser.updateProfile({displayName:n}); this.cb(this._m(this.a.currentUser)) },
+  async updateName(n){ await this.a.currentUser.updateProfile({displayName:n}); await this.syncUser(n).catch(e=>console.warn('syncUser',e)); this.cb(this._m(this.a.currentUser)) },
   async loadData(uid){ const s=await this.db.collection('users').doc(uid).get(); return s.exists?s.data():null },
   async saveData(uid,d){ await this.db.collection('users').doc(uid).set({...d,updatedAt:firebase.firestore.FieldValue.serverTimestamp()},{merge:true}) }
 };
@@ -1236,19 +1238,20 @@ function persistAll(){ const r=persistAll0(); try{syncPub()}catch(_){} return r 
 function persistAll0(){
   if(!user){ save(K.fav,[...favs]); save(K.mine,mine); return Promise.resolve() }
   if(!canSave){ toast('ยังซิงค์กับบัญชีไม่ได้ ลองรีเฟรชหน้านี้'); return Promise.resolve() }
-  return backend.saveData(user.uid,{favs:[...favs],mine,profile}).catch(()=>toast('บันทึกลงบัญชีไม่สำเร็จ ลองใหม่อีกครั้ง'));
+  return backend.saveData(user.uid,{favs:[...favs],mine,profile}).catch(e=>{ console.error('[TechWhale] saveData',e); const c=e&&e.code||''; toast(c==='permission-denied'?'บันทึกไม่สำเร็จ: Firestore Rules ไม่อนุญาตให้เขียน users/{uid}':c==='invalid-argument'||/size|exceed/i.test((e&&e.message)||'')?'บันทึกไม่สำเร็จ: ข้อมูล/รูปใหญ่เกินไป (จำกัด 1MB) ลองลดขนาดรูป':'บันทึกลงบัญชีไม่สำเร็จ ลองใหม่อีกครั้ง'+(c?' ('+c+')':'')) });
 }
 async function onAuth(u){
   const my=++authSeq; if(u) u.pid=pidOf(u);
   if(user && u && u.uid===user.uid){ user=u; if(USE_FB) FB.syncUser().catch(e=>console.warn('syncUser',e)); updateUserUI(); renderProfile(); return }   // แค่เปลี่ยนชื่อ
   if(!u){
     if(adminAuto){ isAdmin=false; adminAuto=false; try{sessionStorage.removeItem('tw_admin')}catch(_){} }
-    user=null; canSave=true; myVip=false; profile={avatar:'',bio:'',frame:'',banner:'',fx:''};
+    profileWatchStop(); user=null; canSave=true; myVip=false; profile={avatar:'',bio:'',frame:'',banner:'',fx:''};
     favs=new Set(load(K.fav,[])); mine=load(K.mine,[]);
     oneTap(); return ready();
   }
   let d=null; canSave=true;
   try{ d=await backend.loadData(u.uid) }catch(e){ canSave=false; toast('โหลดข้อมูลบัญชีไม่สำเร็จ') }
+  if(USE_FB&&d&&d.displayName) u.name=d.displayName;   // ชื่อล่าสุดจาก Firestore (ซิงค์ข้ามเครื่อง)
   if(USE_FB && canSave) await FB.syncUser().catch(e=>console.warn('syncUser',e));   // ลงทะเบียน/อัปเดตสมาชิกใน users/{uid}
   if(my!==authSeq) return;
   user=u;
@@ -1261,7 +1264,23 @@ async function onAuth(u){
   myVip=await SH.get('vips',u.pid).then(x=>!!x).catch(()=>false);   // สิทธิ์ VIP (แอดมินเป็นผู้ให้)
   if(my!==authSeq) return;
   if(!myVip&&vipOnly(FRAMES,profile.frame)) profile.frame='';
-  ready();
+  ready(); profileWatch();
+}
+/* ซิงค์โปรไฟล์/รายการโปรด/คำสั่งของฉันแบบเรียลไทม์ข้ามเครื่อง: ฟังเอกสาร users/{uid} แล้วอัปเดตหน้าจออัตโนมัติเมื่อเครื่องอื่นแก้ไข */
+let profUn=null, profUid=null;
+function profileWatchStop(){ if(profUn){ try{profUn()}catch(_){} profUn=null } profUid=null }
+function profileWatch(){
+  if(!USE_FB||!user||!FB.db) return; if(profUn&&profUid===user.uid) return;
+  profileWatchStop(); profUid=user.uid;
+  profUn=FB.db.collection('users').doc(user.uid).onSnapshot(sn=>{
+    if(!sn.exists||sn.metadata.hasPendingWrites||!user||user.uid!==profUid) return;
+    const d=sn.data(); let ch=false;
+    if(Array.isArray(d.favs)&&JSON.stringify([...favs].sort())!==JSON.stringify([...d.favs].sort())){ favs=new Set(d.favs); ch=true }
+    if(Array.isArray(d.mine)&&JSON.stringify(d.mine)!==JSON.stringify(mine)){ mine=d.mine; ch=true }
+    if(d.profile){ const np={avatar:'',bio:'',frame:'',banner:'',fx:'',...d.profile}; if(!myVip&&vipOnly(FRAMES,np.frame)) np.frame=''; if(JSON.stringify(np)!==JSON.stringify(profile)){ profile=np; ch=true } }
+    if(d.displayName&&d.displayName!==user.name){ user.name=d.displayName; ch=true }
+    if(ch){ render(); updateUserUI(); renderProfile() }
+  },e=>console.warn('[TechWhale] profileWatch',e&&e.code||e));
 }
 function ready(){ authReady=true; setDaily(false); render(); updateUserUI(); route(); socialReady() }
 const initial = n=>([...(n||'?')][0]||'?').toUpperCase();
@@ -2305,7 +2324,7 @@ function bindVipChat(){
 $('#year').textContent = new Date().getFullYear();
 setTheme(load(K.theme, window.matchMedia&&matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light'));
 applySet();buildChips();buildSelects();bind();bindAuth();bindAdmin();bindMenu();bindExtra();bindSocial();bindVipChat();bindChipScroll();bindWhale();render();setDaily(false);route();
-backend.init(onAuth).catch(()=>{authReady=true;toast('เชื่อมต่อระบบบัญชีไม่ได้ ใช้งานแบบแขกไปก่อน')});
+backend.init(onAuth).catch(e=>{console.error('[TechWhale] backend.init',e);authReady=true;toast('เชื่อมต่อระบบบัญชีไม่ได้ ใช้งานแบบแขกไปก่อน ('+((e&&(e.code||e.message))||'โหลด Firebase SDK ไม่ได้ ตรวจอินเทอร์เน็ต/ตัวบล็อกโฆษณา')+')')});
 })();
 </script>
 </body>
