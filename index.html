@@ -610,7 +610,7 @@ dialog{margin:auto}                         /* ตัวรีเซ็ต *{mar
           <h1>โปรไฟล์ของฉัน <span class="badge-admin" id="pAdmin" hidden>🛡 ADMIN</span></h1>
           <div class="p-dname" id="pDname"></div>
           <div class="p-email" id="pEmail"></div>
-          <span class="p-mode" id="pMode"></span>
+          <span class="p-mode" id="pMode"></span> <button class="btn btn-ghost btn-sm" id="pCheck" type="button">ตรวจการเชื่อมต่อ</button>
           <div class="p-edit-row" style="margin-top:10px"><button class="btn btn-primary btn-sm" id="pDecBtn" type="button">🎨 ตกแต่งโปรไฟล์</button><a class="btn btn-ghost btn-sm" id="pPub" href="#profile">👁 ดูโปรไฟล์สาธารณะ</a><button class="btn btn-ghost btn-sm" id="pOut" type="button">ออกจากระบบ</button></div>
           <details class="p-edit-box"><summary class="btn btn-ghost btn-sm">✏️ แก้ไขชื่อ / รูป / แนะนำตัว</summary>
           <div class="p-edit">
@@ -721,7 +721,7 @@ dialog{margin:auto}                         /* ตัวรีเซ็ต *{mar
 
 <footer>
   <div class="wrap">
-    <div class="fbrand"><img src="images/logo.jpg" alt="โลโก้ T.W Company" onerror="this.onerror=null;this.src=window.TW_LOGO"><div>© <span id="year"></span> T.W Company · TechWhale (เทควาฬ)<br><a class="site-link" href="https://panupolsa12-commits.github.io/my-website/" target="_blank" rel="noopener">🔗 panupolsa12-commits.github.io/my-website</a> <button class="btn btn-ghost btn-sm" id="shareSite" type="button">คัดลอก/แชร์ลิงก์เว็บ</button></div></div>
+    <div class="fbrand"><img src="images/logo.jpg" alt="โลโก้ T.W Company" onerror="this.onerror=null;this.src=window.TW_LOGO"><div>© <span id="year"></span> T.W Company <small style="opacity:.5">v2026-12-03-e</small> · TechWhale (เทควาฬ)<br><a class="site-link" href="https://panupolsa12-commits.github.io/my-website/" target="_blank" rel="noopener">🔗 panupolsa12-commits.github.io/my-website</a> <button class="btn btn-ghost btn-sm" id="shareSite" type="button">คัดลอก/แชร์ลิงก์เว็บ</button></div></div>
     <div class="acts">
       <button class="btn btn-ghost btn-sm" id="exportBtn" type="button">สำรองคำสั่งของฉัน</button>
       <button class="btn btn-ghost btn-sm" id="importBtn" type="button">นำเข้าไฟล์สำรอง</button>
@@ -1128,7 +1128,7 @@ const vars = text=>[...new Set([...text.matchAll(/\[([^\]]+)\]/g)].map(m=>m[1]))
 const FIREBASE_CONFIG = { apiKey:'AIzaSyAfNRf7k-D59JYFR1t4NSX_WlZzRV2rXuA', authDomain:'techwhale-76e28.firebaseapp.com', projectId:'techwhale-76e28', storageBucket:'techwhale-76e28.firebasestorage.app', messagingSenderId:'677865337698', appId:'1:677865337698:web:98cf1ba3569947fbc9b23b', measurementId:'G-190FJTJ8HL' };
 const ADMIN_EMAIL = 'techwhale001@gmail.com';
 const USE_FB = !!(FIREBASE_CONFIG.apiKey && FIREBASE_CONFIG.projectId);
-console.info('[TechWhale] โหมด:',USE_FB?'Firebase (ซิงค์ออนไลน์)':'ทดสอบ (ไม่มี apiKey)');
+console.info('[TechWhale] เวอร์ชัน v2026-12-03-e โหมด:',USE_FB?'Firebase (ซิงค์ออนไลน์)':'ทดสอบ (ไม่มี apiKey)');
 if(!USE_FB) console.warn('[TechWhale] FIREBASE_CONFIG.apiKey ว่าง จึงใช้โหมดทดสอบ — ใส่ apiKey/appId จริงเพื่อซิงค์สมาชิกกับ Firestore');
 const BASE_TITLE = document.title;
 let user = null, authSeq = 0, canSave = true, authReady = false;
@@ -1210,6 +1210,9 @@ const FB = {
     await Promise.all([add('auth'),add('firestore')]);
     firebase.initializeApp(FIREBASE_CONFIG);
     this.a=firebase.auth(); this.db=firebase.firestore(); this.cb=cb;
+    /* บางเครือข่าย/ISP/ไฟร์วอลล์/ส่วนขยายบล็อกการเชื่อมต่อแบบ WebChannel ของ Firestore (ขึ้น "transport errored" / code=unavailable)
+       จึงบังคับใช้ long-polling ซึ่งเป็น HTTP ธรรมดา ผ่านได้แทบทุกเครือข่าย */
+    try{ this.db.settings({experimentalForceLongPolling:true,useFetchStreams:false,ignoreUndefinedProperties:true}) }catch(e){ console.warn('[TechWhale] firestore.settings',e) }
     this.a.setPersistence(firebase.auth.Auth.Persistence.LOCAL).catch(()=>{});   // จำการเข้าสู่ระบบถาวรในเบราว์เซอร์
     this.a.onAuthStateChanged(u=>cb(this._m(u)));
   },
@@ -1293,6 +1296,24 @@ function profileWatch(){
     if(d.displayName&&d.displayName!==user.name){ user.name=d.displayName; ch=true }
     if(ch){ render(); updateUserUI(); renderProfile() }
   },e=>console.warn('[TechWhale] profileWatch',e&&e.code||e));
+}
+/* ตรวจการเชื่อมต่อ Firebase: ทดสอบอ่าน/เขียนจริง แล้วรายงานว่าติดที่ขั้นไหน */
+async function twCheck(){
+  const out=[]; const ok=(n,m)=>out.push('✅ '+n+(m?' '+m:'')), no=(n,e)=>out.push('❌ '+n+' — '+((e&&e.code)||(e&&e.message)||e));
+  out.push('เวอร์ชันเว็บ v2026-12-03-e');
+  if(!USE_FB){ alert(out.concat('❌ ยังเป็นโหมดทดสอบ (ไม่มี apiKey)').join('\n')); return }
+  ok('โหลด Firebase SDK');
+  if(!user||!FB.a||!FB.a.currentUser){ alert(out.concat('❌ ยังไม่ได้ล็อกอิน').join('\n')); return }
+  ok('ล็อกอินแล้ว',user.email);
+  const uid=user.uid, db=FB.db, T=firebase.firestore.FieldValue.serverTimestamp();
+  try{ await db.collection('users').doc(uid).get(); ok('อ่าน users/{uid}') }catch(e){ no('อ่าน users/{uid}',e) }
+  try{ await db.collection('users').doc(uid).set({checkedAt:T},{merge:true}); ok('เขียน users/{uid}') }catch(e){ no('เขียน users/{uid}',e) }
+  try{ await db.collection('pubusers').doc(uid).set({name:user.name,ts:Date.now()},{merge:true}); ok('เขียน pubusers/{uid}') }catch(e){ no('เขียน pubusers/{uid}',e) }
+  const cid='chk'+Date.now().toString(36);
+  try{ await db.collection('chat').doc(cid).set({id:cid,by:uid,name:user.name,text:'ทดสอบระบบ',ts:Date.now()}); ok('เขียน chat'); await db.collection('chat').doc(cid).delete(); ok('ลบ chat ทดสอบ') }catch(e){ no('เขียน/ลบ chat',e) }
+  try{ await db.collection('chat').orderBy('ts','desc').limit(1).get(); ok('อ่าน chat') }catch(e){ no('อ่าน chat',e) }
+  const bad=out.some(x=>x.startsWith('❌')); if(bad) out.push('','วิธีแก้: Firebase Console → Firestore Database → Rules → วางไฟล์ firestore.rules → Publish (ต้องเป็น Firestore ไม่ใช่ Realtime Database)');
+  console.log(out.join('\n')); alert(out.join('\n'));
 }
 function ready(){ authReady=true; setDaily(false); render(); updateUserUI(); route(); socialReady() }
 const initial = n=>([...(n||'?')][0]||'?').toUpperCase();
@@ -1497,6 +1518,7 @@ async function submitAuth(e){
   finally{ btn.disabled=false }
 }
 function bindAuth(){
+  $('#pCheck').addEventListener('click',twCheck);
   $('#loginBtn').addEventListener('click',()=>openAuth('in'));
   $('#pGateIn').addEventListener('click',()=>openAuth('in'));
   $('#pGateUp').addEventListener('click',()=>openAuth('up'));
