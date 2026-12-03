@@ -1125,7 +1125,7 @@ const vars = text=>[...new Set([...text.matchAll(/\[([^\]]+)\]/g)].map(m=>m[1]))
    ถ้าเว้นว่างไว้ เว็บจะทำงานใน "โหมดทดสอบ" (บัญชีเก็บในเบราว์เซอร์นี้ ไม่ปลอดภัยพอสำหรับใช้งานจริง) */
 /* >>> วางค่า apiKey และ appId จริงของโปรเจกต์ techwhale-76e28 ที่นี่ (Project settings > Your apps > Web app > SDK setup and configuration)
    ถ้า apiKey ว่าง เว็บจะตกไป "โหมดทดสอบ" (เก็บบัญชีในเบราว์เซอร์เครื่องนั้นเท่านั้น) และแอดมินจะไม่เห็นเพื่อน */
-const FIREBASE_CONFIG = { apiKey:'', authDomain:'techwhale-76e28.firebaseapp.com', projectId:'techwhale-76e28', appId:'' };
+const FIREBASE_CONFIG = { apiKey:'AIzaSyAfNRf7k-D59JYFR1t4NSX_WlZzRV2rXuA', authDomain:'techwhale-76e28.firebaseapp.com', projectId:'techwhale-76e28', storageBucket:'techwhale-76e28.firebasestorage.app', messagingSenderId:'677865337698', appId:'1:677865337698:web:98cf1ba3569947fbc9b23b', measurementId:'G-190FJTJ8HL' };
 const ADMIN_EMAIL = 'techwhale001@gmail.com';
 const USE_FB = !!(FIREBASE_CONFIG.apiKey && FIREBASE_CONFIG.projectId);
 if(!USE_FB) console.warn('[TechWhale] FIREBASE_CONFIG.apiKey ว่าง จึงใช้โหมดทดสอบ — ใส่ apiKey/appId จริงเพื่อซิงค์สมาชิกกับ Firestore');
