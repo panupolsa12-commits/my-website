@@ -724,7 +724,7 @@ dialog{margin:auto}                         /* ตัวรีเซ็ต *{mar
 
 <footer>
   <div class="wrap">
-    <div class="fbrand"><img src="images/logo.jpg" alt="โลโก้ T.W Company" onerror="this.onerror=null;this.src=window.TW_LOGO"><div>© <span id="year"></span> T.W Company <small style="opacity:.5">v2026-12-03-i</small> · TechWhale (เทควาฬ)<br><a class="site-link" href="https://panupolsa12-commits.github.io/my-website/" target="_blank" rel="noopener">🔗 panupolsa12-commits.github.io/my-website</a> <button class="btn btn-ghost btn-sm" id="shareSite" type="button">คัดลอก/แชร์ลิงก์เว็บ</button></div></div>
+    <div class="fbrand"><img src="images/logo.jpg" alt="โลโก้ T.W Company" onerror="this.onerror=null;this.src=window.TW_LOGO"><div>© <span id="year"></span> T.W Company <small style="opacity:.5">v2026-12-03-j</small> · TechWhale (เทควาฬ)<br><a class="site-link" href="https://panupolsa12-commits.github.io/my-website/" target="_blank" rel="noopener">🔗 panupolsa12-commits.github.io/my-website</a> <button class="btn btn-ghost btn-sm" id="shareSite" type="button">คัดลอก/แชร์ลิงก์เว็บ</button></div></div>
     <div class="acts">
       <button class="btn btn-ghost btn-sm" id="exportBtn" type="button">สำรองคำสั่งของฉัน</button>
       <button class="btn btn-ghost btn-sm" id="importBtn" type="button">นำเข้าไฟล์สำรอง</button>
@@ -816,8 +816,7 @@ dialog{margin:auto}                         /* ตัวรีเซ็ต *{mar
   <div class="m-head"><h2 id="admTitle">🛡 เข้าสู่ระบบแอดมิน</h2><button class="icon-btn" type="button" data-close aria-label="ปิด">✕</button></div>
   <form id="admForm" novalidate>
     <div class="m-body">
-      <div class="field"><label for="admEmail">อีเมลแอดมิน <small>(เว้นว่างได้ ถ้าใช้รหัสแอดมิน)</small></label><input id="admEmail" type="email" autocomplete="username"></div>
-      <div class="field"><label for="admPw">รหัสผ่าน <small>(รหัสแอดมิน หรือรหัสผ่านของอีเมลแอดมิน)</small></label><input id="admPw" type="password" autocomplete="off" required></div>
+      <div class="field"><label for="admPw">รหัสผ่านแอดมิน</label><input id="admPw" type="password" autocomplete="off" required></div>
       <p class="err" id="admErr" role="alert"></p>
       <button class="btn btn-primary btn-block" type="submit">เข้าสู่ระบบแอดมิน</button>
     </div>
@@ -1176,7 +1175,7 @@ const vars = text=>[...new Set([...text.matchAll(/\[([^\]]+)\]/g)].map(m=>m[1]))
 const FIREBASE_CONFIG = { apiKey:'AIzaSyAfNRf7k-D59JYFR1t4NSX_WlZzRV2rXuA', authDomain:'techwhale-76e28.firebaseapp.com', projectId:'techwhale-76e28', storageBucket:'techwhale-76e28.firebasestorage.app', messagingSenderId:'677865337698', appId:'1:677865337698:web:98cf1ba3569947fbc9b23b', measurementId:'G-190FJTJ8HL' };
 const ADMIN_EMAIL = 'techwhale001@gmail.com';
 const USE_FB = !!(FIREBASE_CONFIG.apiKey && FIREBASE_CONFIG.projectId);
-console.info('[TechWhale] เวอร์ชัน v2026-12-03-i โหมด:',USE_FB?'Firebase (ซิงค์ออนไลน์)':'ทดสอบ (ไม่มี apiKey)');
+console.info('[TechWhale] เวอร์ชัน v2026-12-03-j โหมด:',USE_FB?'Firebase (ซิงค์ออนไลน์)':'ทดสอบ (ไม่มี apiKey)');
 if(!USE_FB) console.warn('[TechWhale] FIREBASE_CONFIG.apiKey ว่าง จึงใช้โหมดทดสอบ — ใส่ apiKey/appId จริงเพื่อซิงค์สมาชิกกับ Firestore');
 const BASE_TITLE = document.title;
 let user = null, authSeq = 0, canSave = true, authReady = false;
@@ -1305,7 +1304,7 @@ function persistAll0(){
 }
 async function onAuth(u){
   const my=++authSeq; if(u) u.pid=pidOf(u);
-  if(u&&!(u.email&&String(u.email).toLowerCase()===ADMIN_EMAIL)){ try{backend.signOut()}catch(_){} return }   // ปิดระบบสมาชิก: เก็บเฉพาะบัญชีแอดมิน
+  if(u){ try{backend.signOut()}catch(_){} return }   // ไม่มีระบบบัญชี: เหลือเฉพาะรหัสแอดมิน
   if(user && u && u.uid===user.uid){ user=u; if(USE_FB) FB.syncUser().catch(e=>console.warn('syncUser',e)); updateUserUI(); renderProfile(); return }   // แค่เปลี่ยนชื่อ
   if(!u){
     if(adminAuto){ isAdmin=false; adminAuto=false; try{sessionStorage.removeItem('tw_admin')}catch(_){} }
@@ -1372,7 +1371,7 @@ function bindAds(){
 /* ตรวจการเชื่อมต่อ Firebase: ทดสอบอ่าน/เขียนจริง แล้วรายงานว่าติดที่ขั้นไหน */
 async function twCheck(){
   const out=[]; const ok=(n,m)=>out.push('✅ '+n+(m?' '+m:'')), no=(n,e)=>out.push('❌ '+n+' — '+((e&&e.code)||(e&&e.message)||e));
-  out.push('เวอร์ชันเว็บ v2026-12-03-i');
+  out.push('เวอร์ชันเว็บ v2026-12-03-j');
   if(!USE_FB){ alert(out.concat('❌ ยังเป็นโหมดทดสอบ (ไม่มี apiKey)').join('\n')); return }
   ok('โหลด Firebase SDK');
   if(!user||!FB.a||!FB.a.currentUser){ alert(out.concat('❌ ยังไม่ได้ล็อกอิน').join('\n')); return }
@@ -1464,13 +1463,6 @@ async function adminLogin(e){
   e.preventDefault();
   const err=$('#admErr'); err.textContent='';
   if(Date.now()<admLock){ err.textContent='ลองผิดหลายครั้ง กรุณารอ '+Math.ceil((admLock-Date.now())/1000)+' วินาที'; return }
-  const em=($('#admEmail').value||'').trim().toLowerCase();
-  if(em){
-    if(em!==ADMIN_EMAIL){ if(++admFails>=5){ admLock=Date.now()+30000; admFails=0 } err.textContent='อีเมลนี้ไม่ใช่อีเมลแอดมิน'; return }
-    try{ await backend.signIn(em,$('#admPw').value); admFails=0; $('#admForm').reset(); $('#admDlg').close(); toast('กำลังเข้าสู่ระบบแอดมิน...'); setTimeout(()=>{ if(isAdmin) location.hash='#admin' },1500) }
-    catch(ex){ if(++admFails>=5){ admLock=Date.now()+30000; admFails=0 } console.error('[TechWhale] admin',ex); err.textContent=ERR[ex&&ex.code]||('เข้าสู่ระบบแอดมินไม่สำเร็จ'+(ex&&ex.code?' ('+ex.code+')':'')) }
-    return;
-  }
   try{
     if(await sha($('#admPw').value)===ADMIN_HASH){
       isAdmin=true; try{sessionStorage.setItem('tw_admin','1')}catch(_){}
