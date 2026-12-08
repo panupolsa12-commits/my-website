@@ -303,6 +303,10 @@ dialog{margin:auto}                         /* ตัวรีเซ็ต *{mar
 @media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
 /* ===================== โปรไฟล์โซเชียล / กรอบ / แชทรวม (เพิ่มใหม่) ===================== */
 .avatar{position:relative}
+.avatar[data-fr="vgold"]{--ring:conic-gradient(#fff3b0,#f5b301,#b07a00,#ffe066,#fff3b0)}.avatar[data-fr="vneon"]{--ring:conic-gradient(#ff2bd6,#7b3fe4,#00e5ff,#ff2bd6)}.avatar[data-fr="vsakura"]{--ring:conic-gradient(#ffd1e3,#ff8fb8,#fff,#ffd1e3)}.avatar[data-fr="vice"]{--ring:conic-gradient(#e6fbff,#7fd8ff,#3a8dde,#e6fbff)}.avatar[data-fr="vfire"]{--ring:conic-gradient(#ff3b00,#ffb300,#ff3b00,#ffd54a,#ff3b00)}
+.avatar[data-fr="pstar"]{--ring:conic-gradient(#eee,#9aa7b5,#fff,#9aa7b5,#eee)}.avatar[data-fr="pleaf"]{--ring:conic-gradient(#8bd450,#2b8a3e,#c5f27a,#2b8a3e,#8bd450)}.avatar[data-fr="pcandy"]{--ring:conic-gradient(#ff6fa8,#fff,#6fd3ff,#fff,#ff6fa8)}.avatar[data-fr="pmoon"]{--ring:conic-gradient(#fff6c8,#c9b458,#3b3f6b,#fff6c8)}.avatar[data-fr="adm"]{--ring:conic-gradient(#ff6b00,#ffd54a,#fff,#ff6b00,#d6336c,#ff6b00)}
+.nm[data-fx="vpink"]{background:linear-gradient(90deg,#ff7eb3,#ffb86b);-webkit-background-clip:text;background-clip:text;color:transparent}.nm[data-fx="vaqua"]{background:linear-gradient(90deg,#00e5ff,#7b9bff);-webkit-background-clip:text;background-clip:text;color:transparent}.nm[data-fx="pgold"]{background:linear-gradient(90deg,#f5b301,#ffe066);-webkit-background-clip:text;background-clip:text;color:transparent}.nm[data-fx="pmint"]{background:linear-gradient(90deg,#2fd3a0,#a6f5d4);-webkit-background-clip:text;background-clip:text;color:transparent}
+.ads{max-width:1100px;margin:14px auto;padding:0 16px;position:relative}.ads-track{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:0;border-radius:16px;scrollbar-width:none}.ads-track::-webkit-scrollbar{display:none}.ad{flex:0 0 100%;scroll-snap-align:center;position:relative;display:block;aspect-ratio:4/1;background:#0003}.ad img{width:100%;height:100%;object-fit:cover;display:block}.ad-tag{position:absolute;right:8px;bottom:8px;font-size:11px;background:#000a;color:#fff;padding:2px 8px;border-radius:999px}.ads-dots{display:flex;gap:6px;justify-content:center;margin-top:6px}.ads-dots i{width:8px;height:8px;border-radius:50%;background:#8896;cursor:pointer}
 .avatar[data-fr]:not([data-fr=""]){--rw:3px;margin:7px}
 .avatar.lg[data-fr]:not([data-fr=""]){--rw:5px;margin:9px}
 .avatar[data-fr]:not([data-fr=""])::before{content:"";position:absolute;inset:calc(-3px - var(--rw));border-radius:50%;padding:var(--rw);background:var(--ring);-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;pointer-events:none}
@@ -451,70 +455,6 @@ dialog{margin:auto}                         /* ตัวรีเซ็ต *{mar
   .icon-btn{width:36px;height:36px}
   .top .btn{padding-left:10px;padding-right:10px}
 }
-
-/* ===== ส่วนเสริม: ยศ · แต้ม · ร้านแลกแต้ม · แอดมินแบ่งหน้า · โฆษณา ===== */
-.tw-rk{display:inline-flex;align-items:center;gap:4px;font:600 12px var(--f-head);padding:2px 10px;border-radius:999px;background:var(--orange-l);color:var(--orange-d);border:1px solid var(--orange-m);white-space:nowrap}
-.tw-rk.adm{background:linear-gradient(135deg,#FF6B00,#D95A00);color:#fff;border:0}
-.tw-rk.vip{background:#FFE8A3;color:#8a5a00;border-color:#f1c85a}
-.tw-pts{display:grid;gap:6px;margin:8px 0 2px}.tw-pts .row,.tw-rks{display:flex;gap:6px;flex-wrap:wrap;align-items:center}
-.tw-pt b{font:700 20px var(--f-head);color:var(--orange)}
-.tw-bar{height:8px;border-radius:8px;background:var(--line);overflow:hidden;max-width:320px}.tw-bar i{display:block;height:100%;background:linear-gradient(90deg,#FF6B00,#FFB36B)}
-.tw-mbar{display:flex;gap:8px;flex-wrap:wrap;margin:6px 0 10px}.tw-mbar input{flex:1;min-width:180px}
-.tw-mbar input,.tw-mbar select{padding:9px 12px;border:1px solid var(--line);border-radius:10px;background:var(--card);color:inherit;font:inherit}
-.tw-mpg{margin:14px 0 0!important}
-.tw-ad-t b{font:700 clamp(16px,3.4vw,22px) var(--f-head)}.tw-ad-t small{font-size:13.5px}
-#twShopDlg{max-width:620px;width:calc(100% - 24px);border:0;border-radius:16px;padding:0;background:var(--card);color:inherit}
-#twShopDlg::backdrop{background:rgba(0,0,0,.45)}
-.tw-sh{padding:16px 18px 20px}.tw-sh-h{display:flex;justify-content:space-between;align-items:center}.tw-sh h3{margin:12px 0 8px;font-size:15px}
-.tw-ad-row{display:flex;gap:10px;align-items:center}.tw-ad-row img{width:96px;height:32px;object-fit:cover;border-radius:6px;background:var(--line)}
-[data-fr=sf1]{--ring:conic-gradient(#FF6B00,#FFD23F,#FF3D00,#FF6B00)}
-[data-fr=sf2]{--ring:conic-gradient(#e0f7ff,#4fc3f7,#b3e5fc,#4fc3f7,#e0f7ff)}
-[data-fr=sf3]{--ring:linear-gradient(135deg,#ffc1d9,#ff8fb8)}
-[data-fr=sf4]{--ring:conic-gradient(#00f5a0,#7b2ff7,#00d9f5,#00f5a0)}
-[data-fr=sf5]{--ring:linear-gradient(135deg,#FFE08A,#D4A017,#FFF3B0)}
-[data-fr=vf1]{--ring:conic-gradient(#FFD700,#fff6b0,#B8860B,#FFD700)}
-[data-fr=vf2]{--ring:conic-gradient(#7b2ff7,#f107a3,#FFD700,#7b2ff7)}
-[data-fr=sf1]::before,[data-fr=sf2]::before,[data-fr=sf4]::before,[data-fr=vf1]::before,[data-fr=vf2]::before{animation:frS 3s linear infinite}
-.avatar[data-fr=vf1]:not([data-fr=""])::after,.avatar[data-fr=vf2]:not([data-fr=""])::after{content:"👑";position:absolute;top:-13px;left:50%;transform:translateX(-50%);font-size:14px;line-height:1;pointer-events:none}
-.cover[data-bn=sb1]{background:linear-gradient(120deg,#FFE29F,#FFA99F,#FF719A)}
-.cover[data-bn=sb2]{background:linear-gradient(120deg,#0f0c29,#302b63,#24243e,#7b4fe0);background-size:300% 300%;animation:bnS 9s ease-in-out infinite}
-.cover[data-bn=vb1]{background:linear-gradient(120deg,#8E2DE2,#4A00E0 45%,#FFD700)}
-.cover[data-bn=vb2]{background:linear-gradient(120deg,#C1121F,#FF8A00,#FFD23F,#C1121F);background-size:300% 300%;animation:bnS 6s ease-in-out infinite}
-.nm[data-fx=sx1]{color:#12B5CB;text-shadow:0 0 8px rgba(18,181,203,.55)}
-.nm[data-fx=sx2],.nm[data-fx=vx1],.nm[data-fx=vx2]{-webkit-background-clip:text;background-clip:text;color:transparent;background-size:250% 100%;animation:nmS 3s linear infinite}
-.nm[data-fx=sx2]{background-image:linear-gradient(90deg,#B8860B,#FFE08A,#B8860B)}
-.nm[data-fx=vx1]{background-image:linear-gradient(90deg,#FFD700,#fff6b0,#FF8A00,#FFD700)}
-.nm[data-fx=vx2]{background-image:linear-gradient(90deg,#C1121F,#FF8A00,#FFF3B0,#C1121F)}
-@media (prefers-reduced-motion:reduce){[data-fr=sf1]::before,[data-fr=sf2]::before,[data-fr=sf4]::before,[data-fr=vf1]::before,[data-fr=vf2]::before,.nm[data-fx=sx2],.nm[data-fx=vx1],.nm[data-fx=vx2]{animation:none!important}}
-
-.tw-ads{padding:20px 0 8px}.tw-ad-box{position:relative}
-.tw-ad-vp{position:relative;display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;-webkit-overflow-scrolling:touch;overscroll-behavior-x:contain;padding:2px 0 8px}.tw-ad-vp::-webkit-scrollbar{display:none}
-.tw-ad{flex:0 0 100%;scroll-snap-align:center;position:relative;display:flex;align-items:center;min-height:240px;border-radius:22px;overflow:hidden;color:#fff;text-decoration:none;isolation:isolate;box-shadow:0 12px 30px -14px rgba(15,42,61,.5);transition:transform .25s}
-.tw-ad:hover{transform:translateY(-2px)}
-.tw-ad::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,rgba(0,0,0,.6) 0%,rgba(0,0,0,.25) 58%,transparent 100%)}
-.tw-ad-em{position:absolute;right:5%;top:50%;transform:translateY(-50%);font-size:clamp(90px,14vw,170px);line-height:1;filter:drop-shadow(0 8px 16px rgba(0,0,0,.25));z-index:-1}
-.tw-ad-t{display:grid;gap:10px;padding:28px clamp(20px,5vw,56px);max-width:min(640px,78%);text-shadow:0 2px 12px rgba(0,0,0,.45)}
-.tw-ad-t b{font:800 clamp(20px,3.6vw,38px)/1.2 var(--f-head)}.tw-ad-t small{font-size:clamp(13px,1.8vw,17px);line-height:1.5}
-.tw-ad-cta{justify-self:start;background:#fff;color:#0F2A3D;border-radius:999px;font:700 14px var(--f-head);padding:9px 20px;text-shadow:none;box-shadow:0 4px 14px rgba(0,0,0,.25)}
-.tw-ad-tag{position:absolute;top:12px;right:14px;font-size:11px;background:rgba(0,0,0,.4);border-radius:6px;padding:2px 8px}
-.tw-ad-a{position:absolute;top:50%;transform:translateY(-50%);width:44px;height:44px;border-radius:50%;background:rgba(255,255,255,.94);color:#0F2A3D;border:0;box-shadow:0 4px 14px rgba(0,0,0,.28);font-size:24px;display:none;place-items:center;z-index:3}
-.tw-ad-a.l{left:-14px}.tw-ad-a.r{right:-14px}
-@media (hover:hover) and (min-width:760px){.tw-ad-a:not([hidden]){display:grid}}
-.tw-ad-dots{display:flex;gap:6px;justify-content:center;margin-top:10px}
-.tw-ad-dots button{position:relative;width:8px;height:8px;border-radius:8px;background:var(--line);padding:0;overflow:hidden;transition:width .25s}
-.tw-ad-dots button.on{width:34px;background:var(--orange-m)}
-.tw-ad-dots button.on::after{content:"";position:absolute;inset:0;background:var(--orange);transform-origin:left;animation:twFill 5s linear forwards}
-.tw-ad-dots.pause button.on::after{animation:none;transform:scaleX(1)}
-@keyframes twFill{from{transform:scaleX(0)}to{transform:scaleX(1)}}
-@media (prefers-reduced-motion:reduce){.tw-ad-dots button.on::after{animation:none;transform:scaleX(1)}}
-@media (max-width:640px){.tw-ads{padding-top:14px}.tw-ad-vp{gap:10px}.tw-ad{flex-basis:88%;min-height:190px;border-radius:18px}.tw-ad-t{max-width:72%;padding:18px;gap:8px}.tw-ad-em{font-size:84px;right:4%}.tw-ad-cta{font-size:13px;padding:7px 16px}}
-.tw-live{display:flex;align-items:center;gap:14px;background:linear-gradient(135deg,#0f9d58,#34c759);color:#fff;border-radius:16px;padding:16px 20px;margin:8px 0 12px}
-.tw-live b{font:800 44px/1 var(--f-head);display:block}.tw-live small{font-size:13.5px}
-.tw-dot{width:14px;height:14px;border-radius:50%;background:#fff;animation:twPulse 1.8s infinite;flex:none}
-@keyframes twPulse{0%{box-shadow:0 0 0 0 rgba(255,255,255,.7)}70%,100%{box-shadow:0 0 0 12px rgba(255,255,255,0)}}
-.tw-sg{display:grid;grid-template-columns:repeat(auto-fill,minmax(128px,1fr));gap:10px}
-.tw-sc{background:var(--bg-soft);border:1px solid var(--line);border-radius:12px;padding:12px}.tw-sc b{display:block;font:700 24px var(--f-head);color:var(--orange)}.tw-sc small{color:var(--ink-2);font-size:12.5px}
-.tw-who{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}.tw-who span{background:var(--orange-l);border:1px solid var(--orange-m);border-radius:999px;font-size:12.5px;padding:2px 10px}
 </style>
 </head>
 
@@ -527,8 +467,6 @@ dialog{margin:auto}                         /* ตัวรีเซ็ต *{mar
     <div class="menu" id="menuPanel" hidden>
       <a href="#library">📚 คลังคำสั่ง</a>
       <a href="#tips">💡 เคล็ดลับ</a>
-      <a href="#community">💬 ห้องแชทรวม</a>
-      <a href="#profile">👤 โปรไฟล์ของฉัน</a>
       <a href="#fbpage">📘 เพจ Facebook / แชทแอดมิน</a>
       <hr>
       <button type="button" data-m="ai">🔗 เชื่อมต่อกับ AI ตามสายงาน</button>
@@ -551,12 +489,11 @@ dialog{margin:auto}                         /* ตัวรีเซ็ต *{mar
     <nav class="nav" aria-label="เมนูหลัก">
       <a href="#library">คลังคำสั่ง</a>
       <a href="#tips">เคล็ดลับ</a>
-      <a href="#community">ห้องแชทรวม</a>
     </nav>
     <button class="btn btn-primary" id="openAdd" type="button"><span aria-hidden="true">＋</span><span class="lbl">เพิ่มคำสั่งของฉัน</span></button>
     <a class="badge-admin" id="admBadge" href="#admin" hidden title="เมนูแอดมิน">🛡 ADMIN</a>
-    <button class="btn btn-ghost" id="loginBtn" type="button">เข้าสู่ระบบ</button>
-    <a class="user-chip" id="userChip" href="#profile" hidden aria-label="โปรไฟล์ของฉัน"><span class="avatar" id="uAv" aria-hidden="true"></span><span class="uname" id="uName"></span></a>
+    <button class="btn btn-ghost" id="loginBtn" type="button" hidden style="display:none!important">เข้าสู่ระบบ</button>
+    <a class="user-chip" id="userChip" href="#profile" hidden style="display:none!important" aria-label="โปรไฟล์ของฉัน"><span class="avatar" id="uAv" aria-hidden="true"></span><span class="uname" id="uName"></span></a>
     <button class="icon-btn" id="themeBtn" type="button" aria-label="สลับโหมดสว่าง/มืด">🌙</button>
   </div>
 </header>
@@ -612,13 +549,8 @@ dialog{margin:auto}                         /* ตัวรีเซ็ต *{mar
   <svg class="wave" viewBox="0 0 1440 56" preserveAspectRatio="none" aria-hidden="true"><path d="M0,28 C240,64 480,0 720,24 C960,48 1200,60 1440,20 L1440,56 L0,56 Z"/></svg>
 </section>
 
-<!-- ===================== โฆษณา (แถบเลื่อน) ===================== -->
-<section class="tw-ads" id="twAds" aria-label="โฆษณาและประชาสัมพันธ์"><div class="wrap">
-  <div class="tw-ad-box"><button class="tw-ad-a l" type="button" data-adn="-1" aria-label="ก่อนหน้า">‹</button><div class="tw-ad-vp" id="twAdVp"></div><button class="tw-ad-a r" type="button" data-adn="1" aria-label="ถัดไป">›</button></div>
-  <div class="tw-ad-dots" id="twAdDots"></div>
-</div></section>
-
 <!-- ===================== คลังคำสั่ง ===================== -->
+<section class="ads" id="adsSec" hidden aria-label="โฆษณา"><div class="ads-track" id="adsTrack"></div><div class="ads-dots" id="adsDots"></div></section>
 <section class="tools" id="library">
   <div class="wrap">
     <div class="chips-wrap">
@@ -727,11 +659,7 @@ dialog{margin:auto}                         /* ตัวรีเซ็ต *{mar
         <button class="btn btn-ghost" id="admOut" type="button">ออกจากโหมดแอดมิน</button>
       </div>
 
-      <div class="adm-sec" id="twStat"><h2>📊 สถานะเว็บไซต์ <small class="hint" id="twStatT"></small></h2>
-        <div class="tw-live"><span class="tw-dot"></span><div><b id="twOn">0</b><small>คนออนไลน์ตอนนี้ (สมาชิกที่เปิดเว็บอยู่ใน 2.5 นาทีล่าสุด)</small></div></div>
-        <div class="tw-sg" id="twSg"></div><div class="tw-who" id="twWho"></div></div>
-      
-<div class="adm-sec">
+      <div class="adm-sec">
         <h2>เพิ่มคำสั่งทางการ (แสดงให้ทุกคนเห็น)</h2>
         <form id="offForm" class="adm-form" novalidate>
           <div class="field full"><label for="oName">ชื่อคำสั่ง</label><input id="oName" maxlength="80" required></div>
@@ -744,18 +672,9 @@ dialog{margin:auto}                         /* ตัวรีเซ็ต *{mar
             <div class="adm-sec"><h2>📥 คำสั่งรออนุมัติจากสมาชิก</h2><div id="admPending"></div></div>
       <div class="adm-sec"><h2>🌐 คำสั่งในพื้นที่รวมที่แสดงอยู่</h2><div id="admComm"></div></div>
       <div class="adm-sec"><h2>คำสั่งทางการที่เพิ่มไว้</h2><div id="admList"></div></div>
-      <div class="adm-sec"><h2>📢 จัดการโฆษณาหน้าแรก <small class="hint">(แถบเลื่อน สูงสุด 10 ชิ้น)</small></h2>
-        <form id="adForm" class="adm-form" novalidate>
-          <div class="field"><label for="adT">หัวข้อโฆษณา</label><input id="adT" maxlength="60"></div>
-          <div class="field"><label for="adL">ลิงก์ปลายทาง (https://...)</label><input id="adL" maxlength="300" inputmode="url"></div>
-          <div class="field"><label for="adD">ข้อความสั้น ๆ (ไม่บังคับ)</label><input id="adD" maxlength="100"></div>
-          <div class="field"><label for="adB">ข้อความบนปุ่ม (ไม่บังคับ)</label><input id="adB" maxlength="24" placeholder="เช่น สั่งซื้อเลย"></div>
-          <div class="field full"><label for="adI">รูปแบนเนอร์ (แนะนำ 1200×400 ไม่ใส่ก็ได้)</label><input id="adI" type="file" accept="image/*"></div>
-          <div class="full"><button class="btn btn-primary" type="submit">เพิ่มโฆษณา</button></div>
-        </form><div id="adList"></div></div>
-      
-<div class="adm-sec"><h2>สมาชิก <small class="hint">(👑 กดตั้งสิทธิ์ VIP ให้สมาชิกได้ที่นี่)</small></h2><div id="admMembers"></div></div>
-      <div class="adm-sec"><h2>💬 กล่องข้อความจากสมาชิก (แชทกับแอดมิน)</h2><div id="admSup"></div></div>
+      <div class="adm-sec"><h2>โฆษณาหน้าแรก <small class="hint">(สไลด์เลื่อนได้ใต้ส่วนหัว)</small></h2><div class="adm-form"><input id="adTitle" placeholder="ชื่อโฆษณา (ไม่บังคับ)" maxlength="60"><input id="adLink" placeholder="ลิงก์ปลายทาง https://..." maxlength="300"><input id="adFile" type="file" accept="image/*"><button class="btn btn-primary btn-sm" id="adAdd" type="button">＋ เพิ่มโฆษณา</button></div><div id="adList"></div></div>
+      <div class="adm-sec" style="display:none"><h2>สมาชิก <small class="hint">(👑 กดตั้งสิทธิ์ VIP ให้สมาชิกได้ที่นี่)</small></h2><div id="admMembers"></div></div>
+      <div class="adm-sec" style="display:none"><h2>💬 กล่องข้อความจากสมาชิก (แชทกับแอดมิน)</h2><div id="admSup"></div></div>
       <div class="adm-sec">
         <h2>เปลี่ยนรหัสผ่านแอดมิน</h2>
         <p class="hint">พิมพ์รหัสใหม่ กดสร้างค่าแฮช แล้วนำไปวางแทนค่า <code>ADMIN_HASH</code> ในไฟล์ index.html</p>
@@ -805,7 +724,7 @@ dialog{margin:auto}                         /* ตัวรีเซ็ต *{mar
 
 <footer>
   <div class="wrap">
-    <div class="fbrand"><img src="images/logo.jpg" alt="โลโก้ T.W Company" onerror="this.onerror=null;this.src=window.TW_LOGO"><div>© <span id="year"></span> T.W Company <small style="opacity:.5">v2026-12-03-f</small> · TechWhale (เทควาฬ)<br><a class="site-link" href="https://panupolsa12-commits.github.io/my-website/" target="_blank" rel="noopener">🔗 panupolsa12-commits.github.io/my-website</a> <button class="btn btn-ghost btn-sm" id="shareSite" type="button">คัดลอก/แชร์ลิงก์เว็บ</button></div></div>
+    <div class="fbrand"><img src="images/logo.jpg" alt="โลโก้ T.W Company" onerror="this.onerror=null;this.src=window.TW_LOGO"><div>© <span id="year"></span> T.W Company <small style="opacity:.5">v2026-12-03-i</small> · TechWhale (เทควาฬ)<br><a class="site-link" href="https://panupolsa12-commits.github.io/my-website/" target="_blank" rel="noopener">🔗 panupolsa12-commits.github.io/my-website</a> <button class="btn btn-ghost btn-sm" id="shareSite" type="button">คัดลอก/แชร์ลิงก์เว็บ</button></div></div>
     <div class="acts">
       <button class="btn btn-ghost btn-sm" id="exportBtn" type="button">สำรองคำสั่งของฉัน</button>
       <button class="btn btn-ghost btn-sm" id="importBtn" type="button">นำเข้าไฟล์สำรอง</button>
@@ -815,8 +734,8 @@ dialog{margin:auto}                         /* ตัวรีเซ็ต *{mar
   </div>
 </footer>
 
-<button class="chat-fab" id="chatFab" type="button" aria-expanded="false" aria-controls="chatBox">💬 <span>แชทกับแอดมิน</span></button>
-<section class="chat" id="chatBox" hidden aria-label="แชทกับแอดมิน">
+<button style="display:none!important" class="chat-fab" id="chatFab" type="button" aria-expanded="false" aria-controls="chatBox">💬 <span>แชทกับแอดมิน</span></button>
+<section class="chat" id="chatBox" hidden style="display:none!important" aria-label="แชทกับแอดมิน">
   <div class="chat-h"><div><b>TechWhale แอดมิน</b><small>คุยกับแอดมินที่นี่ หรือทาง Messenger</small></div><button class="icon-btn" id="chatX" type="button" aria-label="ปิดแชท">✕</button></div>
   <div class="chat-l"><a class="btn btn-ghost btn-sm" href="https://m.me/61597303160878" target="_blank" rel="noopener">Messenger ↗</a><a class="btn btn-ghost btn-sm" href="https://www.facebook.com/people/TechWhale/61597303160878/" target="_blank" rel="noopener">เพจ Facebook ↗</a></div>
   <div class="chat-b" id="chatLog" aria-live="polite"></div>
@@ -897,7 +816,8 @@ dialog{margin:auto}                         /* ตัวรีเซ็ต *{mar
   <div class="m-head"><h2 id="admTitle">🛡 เข้าสู่ระบบแอดมิน</h2><button class="icon-btn" type="button" data-close aria-label="ปิด">✕</button></div>
   <form id="admForm" novalidate>
     <div class="m-body">
-      <div class="field"><label for="admPw">รหัสผ่านแอดมิน</label><input id="admPw" type="password" autocomplete="off" required></div>
+      <div class="field"><label for="admEmail">อีเมลแอดมิน <small>(เว้นว่างได้ ถ้าใช้รหัสแอดมิน)</small></label><input id="admEmail" type="email" autocomplete="username"></div>
+      <div class="field"><label for="admPw">รหัสผ่าน <small>(รหัสแอดมิน หรือรหัสผ่านของอีเมลแอดมิน)</small></label><input id="admPw" type="password" autocomplete="off" required></div>
       <p class="err" id="admErr" role="alert"></p>
       <button class="btn btn-primary btn-block" type="submit">เข้าสู่ระบบแอดมิน</button>
     </div>
@@ -1153,6 +1073,17 @@ life|คู่สนทนาฝึกภาษา|เป็นคู่สน�
 ['โปสเตอร์และแบนเนอร์','ดีไซน์โปสเตอร์กราฟิก จัดวางตัวอักษรชัด ลำดับสายตาดี เหลือที่ว่างสำหรับข้อความ','โปรโมชั่นลดราคาสิ้นปี,เปิดร้านใหม่,งานดนตรีกลางแจ้ง,เวิร์กช็อปออนไลน์,เทศกาลอาหาร,แคมเปญรักษ์โลก,วันแม่,เปิดคอร์สเรียน,คอนเสิร์ตการกุศล,งานวิ่งมาราธอน'],
 ['ภาพประกอบและลายเส้น','ภาพประกอบน่ารักสไตล์สีน้ำ ลายเส้นนุ่ม พื้นหลังเรียบ ใช้ในหนังสือเด็กหรือสื่อโซเชียล','แมวนอนบนหนังสือ,ช้างน้อยในป่า,บ้านต้นไม้,เด็กกับว่าวสีแดง,ครอบครัวหมีปิกนิก,ร้านขนมในหมู่บ้านเล็ก,ปลาวาฬกลางดาว,นกฮูกอ่านนิทาน,ชาวสวนกับผัก,รถไฟสายรุ้ง']]
 .forEach(([g,sty,subs])=>subs.split(',').forEach(sub=>BASE.push({t:g+' · '+sub,c:'image',o:0,p:'สร้างภาพ: '+sub+' ใน[บริบทหรือสถานที่]\nสไตล์: '+sty+'\nรายละเอียดเพิ่ม: [สี/อารมณ์/องค์ประกอบสำคัญ]\nมุมกล้องและการจัดวาง: [เช่น มุมสูง ระยะใกล้ กึ่งกลางภาพ]\nสัดส่วนภาพ: [เช่น 1:1 / 16:9 / 9:16]\nคุณภาพสูง ละเอียดคมชัด ไม่มีลายน้ำ ไม่มีตัวอักษรผิดเพี้ยน'})));
+/* ===== เพิ่มคำสั่งหมวดละ 20 รายการ ===== */
+Object.entries({
+writing:['ช่วยเขียน{x} เรื่อง [หัวข้อ]\nผู้อ่านคือ [กลุ่มเป้าหมาย] โทนภาษา [โทน] ความยาวประมาณ [จำนวนคำ] คำ\nจุดสำคัญที่ต้องมี: [ประเด็นหลัก]\nเริ่มด้วยโครงร่างสั้นๆ ให้ฉันยืนยันก่อน แล้วค่อยเขียนฉบับเต็ม','รีวิวสินค้า,จดหมายสมัครงาน,สุนทรพจน์,บทความบล็อกไลฟ์สไตล์,เรื่องสั้น,บทกวีสั้น,คำบรรยายภาพ,ข่าวประชาสัมพันธ์,จดหมายขอบคุณ,จดหมายขอโทษ,อีเมลติดตามงาน,คำอวยพรวันเกิด,สคริปต์พอดแคสต์,บทความความรู้สุขภาพ,เรื่องเล่าแบรนด์,ประวัติย่อบุคคล,คำนำหนังสือ,ข้อความขอรับบริจาค,บทความเปรียบเทียบสินค้า,บทความสัมภาษณ์'],
+marketing:['ช่วยวางแผน{x} สำหรับ [สินค้า/บริการ]\nกลุ่มเป้าหมาย [กลุ่มเป้าหมาย] งบ [งบประมาณ] เป้าหมาย [เป้าหมาย]\nให้ได้: แนวคิดหลัก 3 แบบ ตัวอย่างข้อความจริง และวิธีวัดผลที่ทำได้ภายใน 2 สัปดาห์','แคมเปญ Facebook Ads,โพสต์ Instagram Reels,โปรโมชันลดราคา,อีเมลมาร์เก็ตติ้ง,ข้อความ LINE OA,แผนคอนเทนต์รายเดือน,หน้าเว็บขายของ,คำบรรยายสินค้า TikTok Shop,กลยุทธ์ SEO ท้องถิ่น,แผนอินฟลูเอนเซอร์,โปรแกรมสะสมแต้มลูกค้า,แคมเปญเทศกาล,ชื่อแบรนด์และสโลแกน,แผนเปิดตัวสินค้าใหม่,การเก็บรีวิวจากลูกค้า,แผนชวนลูกค้าเก่ากลับมา,แบนเนอร์โฆษณา,สคริปต์โฆษณาวิดีโอสั้น,แผนกิจกรรมอีเวนต์,การวิเคราะห์คู่แข่ง'],
+code:['ช่วย{x} ในภาษา/เฟรมเวิร์ก [ภาษา]\nบริบทของโปรเจกต์: [อธิบายสั้นๆ]\nโค้ดหรือข้อมูลที่เกี่ยวข้อง:\n[วางโค้ด]\nอธิบายเหตุผลของแต่ละขั้น และบอกข้อควรระวังหรือกรณีขอบที่ต้องทดสอบ','เขียนฟังก์ชันตรวจสอบข้อมูลฟอร์ม,รีแฟกเตอร์โค้ดให้อ่านง่าย,เขียนยูนิตเทสต์,แปลงโค้ดข้ามภาษา,ออกแบบ REST API,เขียน Regex,ปรับปรุงประสิทธิภาพ,หาช่องโหว่ความปลอดภัย,เขียนสคริปต์ Python อัตโนมัติ,เขียนคำสั่ง Git ที่ถูกต้อง,ออกแบบตารางฐานข้อมูล,เขียน Dockerfile,เขียน README,ทำ CSS ให้รองรับมือถือ,เขียน React component,วางแผน debug ทีละขั้น,เขียน GitHub Actions,อธิบายโค้ดให้มือใหม่,เขียน SQL ที่ซับซ้อน,ออกแบบสถาปัตยกรรมระบบเล็ก'],
+image:['สร้างภาพ: {x}\nสไตล์: [สไตล์ เช่น ภาพถ่าย/สีน้ำ/3D] แสง [ลักษณะแสง] โทนสี [โทนสี]\nมุมกล้องและการจัดวาง: [รายละเอียด] สัดส่วนภาพ: [1:1 / 16:9 / 9:16]\nคุณภาพสูง ละเอียดคมชัด ไม่มีลายน้ำ','ภาพปกคลิป YouTube สายเทค,ภาพโปรไฟล์การ์ตูนตัวเอง,สติกเกอร์ไลน์แมวส้ม,ลายเสื้อยืดมินิมอล,ภาพพื้นหลังมือถือท้องฟ้ายามค่ำ,ภาพประกอบบทความการเงิน,มาสคอตร้านอาหาร,ไอคอนแอปสีพาสเทล,ภาพโมเดลสินค้ากระเป๋า,ห้องนอนในฝัน,ชุดอาหารเช้า,ภาพถ่ายงานแต่งสไตล์ซอฟต์,วัดโบราณหมอกบาง,การ์ตูนเด็กสอนอ่าน,นักบินอวกาศในสวน,โปสเตอร์ภาพยนตร์ต้นฉบับ,แผนที่สมบัติเก่า,รถยนต์ไฟฟ้าในเมือง,ชุดไทยประยุกต์,สัตว์ป่าในแสงเช้า'],
+video:['ช่วยเขียน{x}\nหัวข้อ [หัวข้อ] ความยาว [วินาที] วินาที แพลตฟอร์ม [TikTok/Reels/YouTube]\nแบ่งเป็นช็อตพร้อมเวลา บทพูด ข้อความบนจอ และคำสั่งภาพสำหรับ [Runway/Sora/Veo]','สคริปต์ฮุกเปิดคลิป 3 วินาที,คลิปรีวิวสินค้า,คลิปสอนทำอาหาร,คลิปก่อน-หลัง,คลิปเล่าเรื่องแบรนด์,สคริปต์ Vlog ท่องเที่ยว,คลิปสัมภาษณ์สั้น,คลิปเคล็ดลับ 5 ข้อ,คลิปโปรโมชันร้านค้า,คลิปแนะนำตัวเอง,คลิปข่าวสั้น,คลิป Unboxing,คลิปสอนใช้โปรแกรม,คลิปตอบคอมเมนต์,แอนิเมชันอธิบายแนวคิด,สคริปต์โฆษณาวิทยุ,คลิปเปิดตัวสินค้า,ไทม์แลปส์งานฝีมือ,คลิปสร้างแรงบันดาลใจ,คลิปเบื้องหลังการทำงาน'],
+business:['ช่วยจัดทำ{x} สำหรับธุรกิจ [ประเภทธุรกิจ]\nข้อมูลที่มี: [ตัวเลข/สถานการณ์]\nสรุปเป็นตารางหรือหัวข้อที่อ่านง่าย พร้อมข้อเสนอแนะที่ทำได้จริง 3 ข้อและความเสี่ยงที่ต้องระวัง','แผน SWOT,การวิเคราะห์จุดคุ้มทุน,ข้อเสนอขาย (Proposal),สัญญาจ้างงานแบบง่าย,แผนการเงิน 12 เดือน,สไลด์นำเสนอนักลงทุน,รายงานสรุปประชุม,ขั้นตอนปฏิบัติงาน (SOP),แผนรับพนักงานใหม่,การวิเคราะห์ลูกค้า,สคริปต์เจรจาต่อรอง,แผนบริหารความเสี่ยง,ตัวชี้วัด KPI ของทีม,แผนลดต้นทุน,ใบเสนอราคา,แผนขยายสาขา,คำตอบรีวิวลบของลูกค้า,นโยบายคืนสินค้า,แผนบริการหลังการขาย,สรุปผลประกอบการรายเดือน'],
+study:['ช่วยสอนเรื่อง [หัวข้อ] ด้วยวิธี{x}\nระดับพื้นฐานของฉัน: [ระดับ] เวลาที่มี [เวลา]\nอธิบายทีละขั้น ใช้ตัวอย่างใกล้ตัว และปิดท้ายด้วยแบบฝึก 3 ข้อพร้อมเฉลย','อธิบายแบบเด็กอายุ 10 ปี,ถามตอบแบบโสเครติส,ทำแผนที่ความคิด,ตารางเปรียบเทียบ,เล่าเป็นเรื่องราว,สรุปเป็นการ์ดท่องจำ,แบบทดสอบสั้น 10 ข้อ,สรุปบทเรียนหนึ่งหน้า,แผนทบทวนแบบเว้นระยะ,ฝึกสนทนาภาษาอังกฤษ,ตรวจและแก้ไวยากรณ์,อธิบายสูตรคณิตศาสตร์,โจทย์ประยุกต์ชีวิตจริง,ฝึกเขียนเรียงความ,อธิบายศัพท์เทคนิค,จำลองสอบสัมภาษณ์,สอนผ่านเกม,เทคนิคจำด้วยตัวย่อ,วางแผนอ่านรายสัปดาห์,สรุปงานวิจัยให้เข้าใจง่าย'],
+productivity:['ช่วย{x}\nสถานการณ์ของฉัน: [อธิบายสั้นๆ]\nข้อจำกัด: [เวลา/งบ/เครื่องมือ]\nตอบเป็นขั้นตอนที่ทำได้ทันที เรียงลำดับความสำคัญ และบอกเวลาที่ใช้ในแต่ละขั้น','จัดลำดับงานด้วย Eisenhower Matrix,วางตารางวันใหม่,สรุปประชุมเป็น action items,ร่างข้อความปฏิเสธงานอย่างสุภาพ,ย่อเอกสารยาวเป็นหนึ่งหน้า,สร้างเช็กลิสต์ก่อนเดินทาง,วางแผนโปรเจกต์รายสัปดาห์,สร้างเทมเพลตอีเมลใช้ซ้ำ,ตั้งเป้าหมายแบบ SMART,เตรียมประชุม 15 นาที,จัดระเบียบไฟล์และโฟลเดอร์,แก้ปัญหาเลื่อนงาน,สร้างระบบจดบันทึก,จัดงบรายเดือน,วางแผนเรียนรู้ 30 วัน,ตอบอีเมลค้างสะสม,สร้างนิสัยตื่นเช้า,วางแผนงานบ้าน,เตรียมพรีเซนต์ด่วน,สรุปสิ่งที่เรียนรู้ประจำสัปดาห์']
+}).forEach(([c,[tpl,xs]])=>xs.split(',').forEach(x=>BASE.push({t:x,c,o:0,p:tpl.replace('{x}',' '+x)})));
 CATS.skill={name:'สกิล Claude (ดาวน์โหลด)',icon:'🧩',color:'#364FC7'};
 `thai-gov-letter|หนังสือราชการไทย|ใช้เมื่อผู้ใช้ขอร่างหนังสือราชการ บันทึกข้อความ หรือหนังสือเชิญประชุมภาษาไทย|ถามประเภทหนังสือ ผู้รับ และเรื่อง ถ้ายังไม่ครบ;ใช้ภาษาราชการสุภาพ คำขึ้นต้นและคำลงท้ายให้ตรงประเภท;จัดโครงสร้าง ที่ ส่วนราชการ วันที่ เรื่อง เรียน อ้างถึง ข้อความ คำลงท้าย;ปิดท้ายด้วยรายการตรวจทาน 3 ข้อ
 thai-seo-writer|นักเขียนบทความ SEO ไทย|ใช้เมื่อผู้ใช้ต้องการบทความหรือเนื้อหาเว็บไซต์ภาษาไทยที่ติดอันดับค้นหา|ถามหัวข้อ คีย์เวิร์ดหลัก กลุ่มเป้าหมาย และความยาว;เสนอโครงหัวข้อ H2 H3 ให้ยืนยันก่อน;เขียนย่อหน้านำที่มีคีย์เวิร์ดและเนื้อหาที่อ่านง่าย;เสนอ Meta title และ Meta description ไม่เกิน 155 ตัวอักษร
@@ -1245,7 +1176,7 @@ const vars = text=>[...new Set([...text.matchAll(/\[([^\]]+)\]/g)].map(m=>m[1]))
 const FIREBASE_CONFIG = { apiKey:'AIzaSyAfNRf7k-D59JYFR1t4NSX_WlZzRV2rXuA', authDomain:'techwhale-76e28.firebaseapp.com', projectId:'techwhale-76e28', storageBucket:'techwhale-76e28.firebasestorage.app', messagingSenderId:'677865337698', appId:'1:677865337698:web:98cf1ba3569947fbc9b23b', measurementId:'G-190FJTJ8HL' };
 const ADMIN_EMAIL = 'techwhale001@gmail.com';
 const USE_FB = !!(FIREBASE_CONFIG.apiKey && FIREBASE_CONFIG.projectId);
-console.info('[TechWhale] เวอร์ชัน v2026-12-03-f โหมด:',USE_FB?'Firebase (ซิงค์ออนไลน์)':'ทดสอบ (ไม่มี apiKey)');
+console.info('[TechWhale] เวอร์ชัน v2026-12-03-i โหมด:',USE_FB?'Firebase (ซิงค์ออนไลน์)':'ทดสอบ (ไม่มี apiKey)');
 if(!USE_FB) console.warn('[TechWhale] FIREBASE_CONFIG.apiKey ว่าง จึงใช้โหมดทดสอบ — ใส่ apiKey/appId จริงเพื่อซิงค์สมาชิกกับ Firestore');
 const BASE_TITLE = document.title;
 let user = null, authSeq = 0, canSave = true, authReady = false;
@@ -1374,12 +1305,13 @@ function persistAll0(){
 }
 async function onAuth(u){
   const my=++authSeq; if(u) u.pid=pidOf(u);
+  if(u&&!(u.email&&String(u.email).toLowerCase()===ADMIN_EMAIL)){ try{backend.signOut()}catch(_){} return }   // ปิดระบบสมาชิก: เก็บเฉพาะบัญชีแอดมิน
   if(user && u && u.uid===user.uid){ user=u; if(USE_FB) FB.syncUser().catch(e=>console.warn('syncUser',e)); updateUserUI(); renderProfile(); return }   // แค่เปลี่ยนชื่อ
   if(!u){
     if(adminAuto){ isAdmin=false; adminAuto=false; try{sessionStorage.removeItem('tw_admin')}catch(_){} }
     profileWatchStop(); user=null; canSave=true; myVip=false; profile={avatar:'',bio:'',frame:'',banner:'',fx:''};
     favs=new Set(load(K.fav,[])); mine=load(K.mine,[]);
-    oneTap(); return ready();
+    return ready();
   }
   let d=null; canSave=true;
   try{ d=await backend.loadData(u.uid) }catch(e){ canSave=false; toast('โหลดข้อมูลบัญชีไม่สำเร็จ') }
@@ -1414,10 +1346,33 @@ function profileWatch(){
     if(ch){ render(); updateUserUI(); renderProfile() }
   },e=>console.warn('[TechWhale] profileWatch',e&&e.code||e));
 }
+/* โฆษณาหน้าแรก (สไลด์) */
+let ads=[], adsUn=null, adsTimer=null;
+const adOK=a=>a&&avOK(a.img)&&(!a.link||/^https?:\/\//.test(a.link));
+function paintAds(){
+  const sec=$('#adsSec'); if(!sec) return;
+  const sub=['#profile','#admin','#community'].includes(location.hash)||location.hash.startsWith('#u/');
+  sec.hidden=sub||!ads.length;
+  $('#adsTrack').innerHTML=ads.map(a=>'<a class="ad" '+(a.link?'href="'+esc(a.link)+'" target="_blank" rel="noopener sponsored"':'')+'><img src="'+a.img+'" alt="'+esc(a.t||'โฆษณา')+'"><span class="ad-tag">โฆษณา'+(a.t?' · '+esc(a.t):'')+'</span></a>').join('');
+  $('#adsDots').innerHTML=ads.length>1?ads.map((_,i)=>'<i data-ad="'+i+'"></i>').join(''):'';
+  const L=$('#adList'); if(L) L.innerHTML=ads.length?ads.map(a=>'<div class="adm-row"><div><b>'+esc(a.t||'(ไม่มีชื่อ)')+'</b><div class="hint">'+esc(a.link||'ไม่มีลิงก์')+'</div></div><div><button class="btn btn-ghost btn-sm" data-adel2="'+esc(a.id)+'" type="button">ลบ</button></div></div>').join(''):'<p class="hint">ยังไม่มีโฆษณา</p>';
+  clearInterval(adsTimer); if(ads.length>1) adsTimer=setInterval(()=>{const t=$('#adsTrack'); if(!t||sec.hidden) return; t.scrollTo({left:(Math.round(t.scrollLeft/t.clientWidth)+1)%ads.length*t.clientWidth,behavior:'smooth'})},5000);
+}
+function adsWatch(){ if(adsUn) return; adsUn=SH.watch('ads',a=>{ ads=a.filter(adOK).sort((x,y)=>y.ts-x.ts); paintAds() },20,()=>{adsUn=null}) }
+function bindAds(){
+  $('#adAdd').addEventListener('click',async()=>{
+    if(!isAdmin) return; const f=$('#adFile').files[0]; if(!f){toast('เลือกรูปโฆษณาก่อน');return}
+    const link=$('#adLink').value.trim(); if(link&&!/^https?:\/\//.test(link)){toast('ลิงก์ต้องขึ้นต้นด้วย https://');return}
+    try{ const img=await imgToData(f,1200,300,.8,true), id='ad'+Date.now().toString(36); await SH.set('ads',id,{id,t:$('#adTitle').value.trim().slice(0,60),link,img,ts:Date.now()}); $('#adFile').value=''; $('#adTitle').value=''; $('#adLink').value=''; toast('เพิ่มโฆษณาแล้ว'); if(!USE_FB){ ads=(await SH.list('ads')).sort((x,y)=>y.ts-x.ts); paintAds() } }catch(ex){ toast(ex==='size'?'ไฟล์ใหญ่เกิน 10 MB':'เพิ่มไม่สำเร็จ'+fbWhy(ex)) }
+  });
+  $('#adList').addEventListener('click',async e=>{ const b=e.target.closest('[data-adel2]'); if(!b||!isAdmin||!confirm('ลบโฆษณานี้ใช่หรือไม่')) return; try{ await SH.del('ads',b.dataset.adel2); if(!USE_FB){ ads=ads.filter(x=>x.id!==b.dataset.adel2); paintAds() } }catch(ex){ toast('ลบไม่สำเร็จ'+fbWhy(ex)) } });
+  $('#adsDots').addEventListener('click',e=>{ const d=e.target.closest('[data-ad]'); if(d){ const t=$('#adsTrack'); t.scrollTo({left:d.dataset.ad*t.clientWidth,behavior:'smooth'}) } });
+  window.addEventListener('hashchange',paintAds);
+}
 /* ตรวจการเชื่อมต่อ Firebase: ทดสอบอ่าน/เขียนจริง แล้วรายงานว่าติดที่ขั้นไหน */
 async function twCheck(){
   const out=[]; const ok=(n,m)=>out.push('✅ '+n+(m?' '+m:'')), no=(n,e)=>out.push('❌ '+n+' — '+((e&&e.code)||(e&&e.message)||e));
-  out.push('เวอร์ชันเว็บ v2026-12-03-f');
+  out.push('เวอร์ชันเว็บ v2026-12-03-i');
   if(!USE_FB){ alert(out.concat('❌ ยังเป็นโหมดทดสอบ (ไม่มี apiKey)').join('\n')); return }
   ok('โหลด Firebase SDK');
   if(!user||!FB.a||!FB.a.currentUser){ alert(out.concat('❌ ยังไม่ได้ล็อกอิน').join('\n')); return }
@@ -1437,7 +1392,7 @@ const initial = n=>([...(n||'?')][0]||'?').toUpperCase();
 function updateUserUI(){
   menuSync();
   $('#loginBtn').hidden=!!user; $('#userChip').hidden=!user; $('#admBadge').hidden=!isAdmin;
-  if(user){ setAv($('#uAv'),user.name,profile.avatar); $('#uName').textContent=user.name }
+  if(user){ setAv($('#uAv'),user.name,profile.avatar); $('#uName').textContent=user.name+(isAdmin?' 🛡':'') }
 }
 
 /* ===================== หน้าโปรไฟล์ ===================== */
@@ -1448,7 +1403,7 @@ function renderProfile0(){
   if(!user) return;
   setAv($('#pAv'),user.name,profile.avatar,profile.frame); $('#pAdmin').hidden=!isAdmin;
   $('#pEmail').textContent=user.email||'';
-  $('#pMode').textContent=USE_FB?'ซิงค์กับบัญชีออนไลน์':'โหมดทดสอบ: เก็บในเบราว์เซอร์นี้';
+  $('#pMode').textContent=(USE_FB?'ซิงค์กับบัญชีออนไลน์':'โหมดทดสอบ: เก็บในเบราว์เซอร์นี้')+' · ⭐ '+(profile.pts||0)+' แต้ม'+(isAdmin?' · 🛡 ยศ: แอดมิน':'');
   const nameIn=$('#pNameIn'); if(document.activeElement!==nameIn) nameIn.value=user.name;
   const bioIn=$('#pBio'); if(document.activeElement!==bioIn) bioIn.value=profile.bio||'';
   const fl=all().filter(x=>favs.has(x.id)), ml=all().filter(x=>x.own);
@@ -1461,7 +1416,7 @@ function renderProfile0(){
 }
 function route(){
   if(location.hash!=='#community') chatStop();
-  const h=location.hash, p=h==='#profile', ad=h==='#admin', uv=h.startsWith('#u/'), cm=h==='#community', sub=p||ad||uv||cm;
+  const h=location.hash, p=false, ad=h==='#admin', uv=false, cm=false, sub=p||ad||uv||cm;
   ['#heroSec','#library','#gridWrap','#tips'].forEach(x=>{$(x).hidden=sub});
   $('#profileView').hidden=!p; $('#adminView').hidden=!ad; $('#userView').hidden=!uv; $('#commView').hidden=!cm;
   if(p){ document.title='โปรไฟล์ | TechWhale'; renderProfile(); window.scrollTo(0,0) }
@@ -1509,6 +1464,13 @@ async function adminLogin(e){
   e.preventDefault();
   const err=$('#admErr'); err.textContent='';
   if(Date.now()<admLock){ err.textContent='ลองผิดหลายครั้ง กรุณารอ '+Math.ceil((admLock-Date.now())/1000)+' วินาที'; return }
+  const em=($('#admEmail').value||'').trim().toLowerCase();
+  if(em){
+    if(em!==ADMIN_EMAIL){ if(++admFails>=5){ admLock=Date.now()+30000; admFails=0 } err.textContent='อีเมลนี้ไม่ใช่อีเมลแอดมิน'; return }
+    try{ await backend.signIn(em,$('#admPw').value); admFails=0; $('#admForm').reset(); $('#admDlg').close(); toast('กำลังเข้าสู่ระบบแอดมิน...'); setTimeout(()=>{ if(isAdmin) location.hash='#admin' },1500) }
+    catch(ex){ if(++admFails>=5){ admLock=Date.now()+30000; admFails=0 } console.error('[TechWhale] admin',ex); err.textContent=ERR[ex&&ex.code]||('เข้าสู่ระบบแอดมินไม่สำเร็จ'+(ex&&ex.code?' ('+ex.code+')':'')) }
+    return;
+  }
   try{
     if(await sha($('#admPw').value)===ADMIN_HASH){
       isAdmin=true; try{sessionStorage.setItem('tw_admin','1')}catch(_){}
@@ -1540,16 +1502,19 @@ function startMembers(){
   const u2=FB.db.collection('vips').onSnapshot(sn=>{ vipSet={}; sn.docs.forEach(d=>{vipSet[d.id]=true}); paintMembers() },()=>{});
   memUn=()=>{u1();u2()};
 }
+let memPg=0;
 function paintMembers(){
   const box=$('#admMembers'); if(!box||!USE_FB) return;
   if(!user){ box.innerHTML='<p class="hint">เข้าสู่ระบบด้วยบัญชีแอดมิน ('+ADMIN_EMAIL+') ก่อน เพื่อดูรายชื่อสมาชิกจาก Firestore</p>'; return }
   if(memErr){ box.innerHTML='<p class="hint">โหลดรายชื่อสมาชิกไม่ได้ ('+esc(memErr)+') — ตรวจว่าเข้าสู่ระบบด้วยบัญชีแอดมินและอัปเดต Firestore Rules แล้ว</p>'; return }
   const PV={'google.com':'Google','password':'อีเมล/รหัสผ่าน'};
   const a=[...memList].sort((x,y)=>(tsMs(y.lastSeen)-tsMs(x.lastSeen))||(tsMs(y.createdAt)-tsMs(x.createdAt)));
-  box.innerHTML='<p class="hint"><b>สมาชิกทั้งหมด '+a.length+' คน</b> · ซิงค์สดจาก Cloud Firestore</p>'+(a.length?a.map(x=>
+  const MP=10, np=Math.max(1,Math.ceil(a.length/MP)); if(memPg>=np) memPg=np-1;
+  const pager=a.length>MP?'<div class="p-edit-row" style="justify-content:center;margin-top:10px"><button class="btn btn-ghost btn-sm" data-mpg="-1" type="button"'+(memPg?'':' disabled')+'>◀ ก่อนหน้า</button><span class="hint">หน้า '+(memPg+1)+' / '+np+'</span><button class="btn btn-ghost btn-sm" data-mpg="1" type="button"'+(memPg>=np-1?' disabled':'')+'>ถัดไป ▶</button></div>':'';
+  box.innerHTML='<p class="hint"><b>สมาชิกทั้งหมด '+a.length+' คน</b> · ซิงค์สดจาก Cloud Firestore</p>'+(a.length?a.slice(memPg*MP,memPg*MP+MP).map(x=>
     '<div class="adm-row"><div><b>'+esc(x.displayName||'(ยังไม่มีชื่อ)')+'</b>'+((x.email||'').toLowerCase()===ADMIN_EMAIL?' 🛡':'')+(vipSet[x.uid]?'<span class="vip-tag">👑 VIP</span>':'')+
     '<div class="hint">'+esc(x.email||('uid: '+String(x.uid).slice(0,8)+' · ยังไม่ได้ล็อกอินหลังอัปเดต'))+(x.provider?' · '+esc(PV[x.provider]||x.provider):'')+'</div>'+
-    '<div class="hint">สมัคร '+esc(fmtT(x.createdAt))+' · เข้าล่าสุด '+esc(fmtT(x.lastSeen))+'</div></div><div>'+vipBtn(x.uid,x.displayName)+'</div></div>').join(''):'<p class="hint">ยังไม่มีสมาชิก</p>');
+    '<div class="hint">สมัคร '+esc(fmtT(x.createdAt))+' · เข้าล่าสุด '+esc(fmtT(x.lastSeen))+'</div></div><div>'+vipBtn(x.uid,x.displayName)+'</div></div>').join(''):'<p class="hint">ยังไม่มีสมาชิก</p>')+pager;
 }
 function renderAdmin(){ renderAdmin0(); renderAdm2() }
 function renderAdmin0(){
@@ -1611,7 +1576,7 @@ function setAuthMode(m){
   $('#fbOnly').hidden=!USE_FB; $('#forgot').hidden=m!=='in'; $('#aNote').hidden=USE_FB;
   $('#aErr').textContent='';
 }
-function openAuth(m){ setAuthMode(m||'in'); $('#aEmail').value=load('tw_lastEmail',''); $('#authDlg').showModal(); setTimeout(()=>$((m==='up')?'#aDisp':($('#aEmail').value?'#aPw':'#aEmail')).focus(),30) }
+function openAuth(){ toast('ปิดระบบสมาชิกแล้ว — ใช้งานได้โดยไม่ต้องเข้าสู่ระบบ') }
 async function submitAuth(e){
   e.preventDefault();
   const err=$('#aErr'), btn=$('#authSubmit');
@@ -2103,9 +2068,9 @@ const FS={
 const SH=USE_FB?FS:LS;
 
 /* รายการตกแต่ง: [id, ชื่อ, เคลื่อนไหว(1/0), ฟรี(1) / VIP(2) / กำลังพัฒนา(0)] */
-const FRAMES=[['','ไม่มีกรอบ',0,1],['orange','ส้มวาฬ',0,1],['sea','น้ำทะเล',0,1],['pearl','ไข่มุก',0,1],['rainbow','รุ้งหมุน',1,1],['aurora','ออโรร่า',1,1],['pulse','ชีพจรส้ม',1,1],['gear','ฟันเฟืองทอง',1,1],['dragon','🐉 มังกรบินวน',1,2],['L1','มงกุฎทอง',1,0],['L2','เปลวไฟ',1,0],['L3','จักรวาล',1,0],['L4','คริสตัล',0,0]];
+const FRAMES=[['','ไม่มีกรอบ',0,1],['orange','ส้มวาฬ',0,1],['sea','น้ำทะเล',0,1],['pearl','ไข่มุก',0,1],['rainbow','รุ้งหมุน',1,1],['aurora','ออโรร่า',1,1],['pulse','ชีพจรส้ม',1,1],['gear','ฟันเฟืองทอง',1,1],['dragon','🐉 มังกรบินวน',1,2],['L1','มงกุฎทอง',1,0],['L2','เปลวไฟ',1,0],['L3','จักรวาล',1,0],['L4','คริสตัล',0,0],['vgold','👑 ทองหลวง',1,2],['vneon','👑 นีออนม่วง',1,2],['vsakura','👑 ซากุระ',0,2],['vice','👑 น้ำแข็งฟ้า',0,2],['vfire','👑 เปลวเพลิง',1,2],['pstar','⭐ ดาวเงิน',0,3,50],['pleaf','⭐ ใบไม้เขียว',0,3,80],['pcandy','⭐ ลูกกวาด',1,3,100],['pmoon','⭐ จันทร์เสี้ยว',0,3,150],['adm','🛡 ราชันย์แอดมิน',1,4]];
 const BNS=[['','ส้มวาฬ',0,1],['sunset','พระอาทิตย์ตก',0,1],['ocean','ท้องทะเล',0,1],['night','ราตรี',0,1],['flow','คลื่นไหล',1,1],['aurora','ออโรร่า',1,1],['L1','ฝนดาวตก',1,0],['L2','ซากุระปลิว',1,0]];
-const FXS=[['','ปกติ',0,1],['glow','เรืองส้ม',0,1],['ocean','ไล่สีทะเล',0,1],['rainbow','รุ้งไหล',1,1],['shimmer','ประกายแวว',1,1],['L1','ทองคำ',1,0],['L2','ไฟลุก',1,0]];
+const FXS=[['','ปกติ',0,1],['glow','เรืองส้ม',0,1],['ocean','ไล่สีทะเล',0,1],['rainbow','รุ้งไหล',1,1],['shimmer','ประกายแวว',1,1],['L1','ทองคำ',1,0],['L2','ไฟลุก',1,0],['vpink','👑 ชมพูพีช',0,2],['vaqua','👑 ฟ้าอควา',0,2],['pgold','⭐ เหลืองทอง',0,3,60],['pmint','⭐ เขียวมิ้นต์',0,3,60]];
 const okv=(L,id)=>L.some(x=>x[0]===id&&x[3])?id:'';
 const fnv=s=>{let h=2166136261;for(const c of s){h^=c.codePointAt(0);h=Math.imul(h,16777619)>>>0}return h.toString(36)};
 const pidOf=u=>USE_FB?u.uid:'u'+fnv(u.uid)+fnv([...u.uid].reverse().join(''));
@@ -2123,11 +2088,11 @@ const getPub=async p=>pubs[p]||(pubs[p]=await(async()=>{
   return o })());
 function syncPub(){
   if(!user||!canSave) return;
-  const d={name:user.name,avatar:profile.avatar||'',bio:profile.bio||'',frame:profile.frame||'',banner:profile.banner||'',bannerImg:profile.bannerImg||'',fx:profile.fx||''}, sig=JSON.stringify(d);
+  const d={admin:!!isAdmin,name:user.name,avatar:profile.avatar||'',bio:profile.bio||'',frame:profile.frame||'',banner:profile.banner||'',bannerImg:profile.bannerImg||'',fx:profile.fx||''}, sig=JSON.stringify(d);
   if(sig===pubSig) return; pubSig=sig; pubs[user.pid]={...d,vip:myVip};
   SH.set('pubusers',user.pid,{...d,ts:Date.now()}).catch(e=>{pubSig=''; console.error('[TechWhale] pubusers',e)});
 }
-function socialReady(){ officialWatch(); syncPub(); loadComm(); pendBadge(); chatRestart(); supWatch(); if(isAdmin) admSupStart() }
+function socialReady(){ adsWatch(); officialWatch(); syncPub(); loadComm(); pendBadge(); chatRestart(); supWatch(); if(isAdmin) admSupStart() }
 
 /* ติดตาม / ไลก์ */
 async function tog(col,p){
@@ -2145,7 +2110,7 @@ async function renderUser(p){
   const[pb,r]=await Promise.all([getPub(p),rel(p).catch(()=>({fr:[],fg:[],lk:[]}))]); if(k!==uvSeq) return;
   const me=user&&user.pid===p;
   B.innerHTML='<div class="cover"'+bnAttr(pb.banner,pb.bannerImg)+'></div><div class="p-card">'+avH(pb.name,pb.avatar,pb.frame,'lg')+
-    '<div class="p-info"><h1>'+nameH(pb.name,pb.fx)+'</h1><p class="p-email">'+esc(pb.bio||'')+'</p>'+
+    '<div class="p-info"><h1>'+nameH(pb.name,pb.fx)+(pb.admin?' <span class="vip-tag">🛡 แอดมิน</span>':'')+'</h1><p class="p-email">'+esc(pb.bio||'')+'</p>'+
     (me?'<a class="btn btn-ghost btn-sm" href="#profile">แก้ไขโปรไฟล์</a>':'<div class="p-edit-row"><button class="btn '+(r.f?'btn-ghost':'btn-primary')+'" data-uv="f" type="button">'+(r.f?'✓ กำลังติดตาม':'＋ ติดตาม')+'</button><button class="btn btn-ghost'+(r.l?' toggle on':'')+'" data-uv="l" type="button" aria-pressed="'+!!r.l+'">'+(r.l?'♥':'♡')+' ไลก์</button></div>')+
     '</div><div class="p-stats"><div data-fl="fr" role="button" tabindex="0" style="cursor:pointer"><b>'+r.fr.length+'</b><span>ผู้ติดตาม</span></div><div data-fl="fg" role="button" tabindex="0" style="cursor:pointer"><b>'+r.fg.length+'</b><span>กำลังติดตาม</span></div><div><b>'+r.lk.length+'</b><span>ไลก์</span></div></div></div>';
   paintUserGrid();
@@ -2183,7 +2148,7 @@ async function myPostsPaint(){
 /* พื้นที่รวม: ส่งคำสั่ง (รออนุมัติ) / โหลดที่อนุมัติแล้ว */
 async function pubPost(t,p,c,o){
   const id='c'+Date.now().toString(36)+Math.random().toString(36).slice(2,5);
-  try{ await SH.set('posts',id,{id,t,p,c,o,by:user.pid,name:user.name,status:'pending',ts:Date.now()}); toast('ส่งให้แอดมินตรวจสอบแล้ว จะแสดงในพื้นที่รวมเมื่ออนุมัติ'); renderProfile() }
+  try{ await SH.set('posts',id,{id,t,p,c,o,by:user.pid,name:user.name,status:'pending',ts:Date.now()}); profile.pts=(profile.pts||0)+10; persistAll(); toast('ส่งให้แอดมินตรวจสอบแล้ว · ได้รับ 10 แต้ม ⭐ (รวม '+profile.pts+')'); renderProfile() }
   catch(ex){ toast('ส่งไม่สำเร็จ'+fbWhy(ex)) }
 }
 async function loadComm(){
@@ -2300,16 +2265,16 @@ function decPaint(){
   $('#dcFlt').hidden=dec.t==='fx';
   const tile=x=>{
     const pv=!x[3]?'🔒':dec.t==='frame'?avH(user.name,profile.avatar,x[0],'md'):dec.t==='banner'?'<div class="cover sm" data-bn="'+x[0]+'"></div>':'<span class="nm" data-fx="'+x[0]+'">Aa ชื่อ</span>';
-    const sub=x[3]===2?(myVip?'👑 VIP · ใช้ได้':'👑 เฉพาะ VIP'):x[3]?(x[2]?'✨ เคลื่อนไหว':'นิ่ง'):'🔒 กำลังพัฒนา';
+    const sub=x[3]===3?((profile.own||[]).includes(x[0])?'✅ ของฉัน':'⭐ '+x[4]+' แต้ม (กดเพื่อแลก)'):x[3]===4?(isAdmin?'🛡 แอดมิน · ใช้ได้':'🛡 เฉพาะแอดมิน'):x[3]===2?(myVip?'👑 VIP · ใช้ได้':'👑 เฉพาะ VIP'):x[3]?(x[2]?'✨ เคลื่อนไหว':'นิ่ง'):'🔒 กำลังพัฒนา';
     return '<button type="button" class="dc-t'+(x[3]===2?' vip':'')+(x[3]?'':' lock')+(x[3]&&dec[dec.t]===x[0]&&!(dec.t==='banner'&&dec.bannerImg)?' sel':'')+'" data-dk="'+x[0]+'" data-free="'+x[3]+'"><span class="pv">'+pv+'</span><b>'+esc(x[1])+'</b><small>'+sub+'</small></button>';
   };
   const show=L.filter(x=>dec.t==='fx'||dec.f==='all'||(dec.f==='anim')===!!x[2]);
   let h='';
   if(dec.t==='banner') h+='<h3>🖼 รูปพื้นหลังของฉัน</h3><div class="dc-g"><button type="button" class="dc-t'+(dec.bannerImg?' sel':'')+'" data-up="1"><span class="pv">🖼</span><b>'+(dec.bannerImg?'เปลี่ยนรูป':'อัปโหลดรูป')+'</b><small>JPG / PNG / WebP</small></button>'+(dec.bannerImg?'<button type="button" class="dc-t" data-updel="1"><span class="pv">🗑</span><b>เอารูปออก</b><small>กลับไปใช้สีพื้น</small></button>':'')+'</div>';
-  const fr=show.filter(x=>x[3]===1), vp=show.filter(x=>x[3]===2), lk=show.filter(x=>!x[3]);
+  const fr=show.filter(x=>x[3]===1), vp=show.filter(x=>x[3]===2), lk=show.filter(x=>!x[3]), pt=show.filter(x=>x[3]===3), ad=show.filter(x=>x[3]===4);
   h+='<h3>🆓 ของฟรี</h3><div class="dc-g">'+fr.map(tile).join('')+'</div>';
   if(vp.length) h+='<h3>👑 สำหรับสมาชิก VIP'+(myVip?'':' <small class="hint">(ติดต่อแอดมินเพื่อรับสิทธิ์)</small>')+'</h3><div class="dc-g">'+vp.map(tile).join('')+'</div>';
-  h+='<h3>🔒 กำลังพัฒนา (เร็ว ๆ นี้)</h3><div class="dc-g">'+lk.map(tile).join('')+'</div>';
+  h+=(pt.length?'<h3>⭐ แลกด้วยแต้ม <small class="hint">(แต้มของคุณ '+(profile.pts||0)+' · สร้างคำสั่งลงพื้นที่รวมได้ครั้งละ 10 แต้ม)</small></h3><div class="dc-g">'+pt.map(tile).join('')+'</div>':'')+(ad.length?'<h3>🛡 เฉพาะแอดมิน</h3><div class="dc-g">'+ad.map(tile).join('')+'</div>':'')+'<h3>🔒 กำลังพัฒนา (เร็ว ๆ นี้)</h3><div class="dc-g">'+lk.map(tile).join('')+'</div>';
   $('#dcList').innerHTML=h;
 }
 function openDec(){ if(!user) return; dec={...dec,frame:profile.frame||'',banner:profile.banner||'',bannerImg:profile.bannerImg||'',fx:profile.fx||''}; decPaint(); $('#decDlg').showModal() }
@@ -2332,10 +2297,13 @@ function bindSocial(){
   $('#decDlg').addEventListener('click',e=>{
     const t=e.target.closest('[data-dt]'),f=e.target.closest('[data-df]'),k=e.target.closest('[data-dk]');
     if(t){dec.t=t.dataset.dt;decPaint()} else if(f){dec.f=f.dataset.df;decPaint()}
-    else if(k){ if(k.dataset.free==='2'&&!myVip){toast('👑 กรอบนี้สำหรับสมาชิก VIP — ติดต่อแอดมินเพื่อรับสิทธิ์');return} if(k.dataset.free==='0'){toast('🔒 รายการนี้กำลังพัฒนา เร็ว ๆ นี้');return} dec[dec.t]=k.dataset.dk; if(dec.t==='banner') dec.bannerImg=''; decPaint() }
+    else if(k){ const X=({frame:FRAMES,banner:BNS,fx:FXS})[dec.t].find(y=>y[0]===k.dataset.dk);
+      if(X&&X[3]===4&&!isAdmin){toast('🛡 เฉพาะแอดมิน');return}
+      if(X&&X[3]===3&&!(profile.own||[]).includes(X[0])){ if((profile.pts||0)<X[4]){toast('แต้มไม่พอ ต้องใช้ '+X[4]+' แต้ม (คุณมี '+(profile.pts||0)+') สร้างคำสั่งลงพื้นที่รวมเพื่อสะสมแต้ม');return} if(!confirm('แลก “'+X[1]+'” ด้วย '+X[4]+' แต้มใช่หรือไม่')) return; profile.pts-=X[4]; profile.own=[...(profile.own||[]),X[0]]; persistAll(); toast('แลกสำเร็จ ✅'); decPaint(); return }
+      if(k.dataset.free==='2'&&!myVip){toast('👑 กรอบนี้สำหรับสมาชิก VIP — ติดต่อแอดมินเพื่อรับสิทธิ์');return} if(k.dataset.free==='0'){toast('🔒 รายการนี้กำลังพัฒนา เร็ว ๆ นี้');return} dec[dec.t]=k.dataset.dk; if(dec.t==='banner') dec.bannerImg=''; decPaint() }
   });
   $('#dcReset').addEventListener('click',()=>{dec.frame=dec.banner=dec.fx='';dec.bannerImg='';decPaint()});
-  $('#dcSave').addEventListener('click',()=>{profile.frame=(vipOnly(FRAMES,dec.frame)&&!myVip)?'':okv(FRAMES,dec.frame);profile.banner=okv(BNS,dec.banner);profile.bannerImg=avOK(dec.bannerImg)?dec.bannerImg:'';profile.fx=okv(FXS,dec.fx);persistAll();updateUserUI();renderProfile();$('#decDlg').close();toast('บันทึกการตกแต่งแล้ว')});
+  $('#dcSave').addEventListener('click',()=>{profile.frame=usable(FRAMES,dec.frame)?okv(FRAMES,dec.frame):'';profile.banner=okv(BNS,dec.banner);profile.bannerImg=avOK(dec.bannerImg)?dec.bannerImg:'';profile.fx=usable(FXS,dec.fx)?okv(FXS,dec.fx):'';persistAll();updateUserUI();renderProfile();$('#decDlg').close();toast('บันทึกการตกแต่งแล้ว')});
 }
 
 /* ===================== ส่วนเสริม: ลิงก์เว็บ · VIP · รูปพื้นหลัง · แชทเต็มระบบ ===================== */
@@ -2345,6 +2313,7 @@ async function shareSite(){
   catch(e){ if(e&&e.name==='AbortError') return }
   copy(SITE_URL);
 }
+const usable=(L,id)=>{const x=L.find(y=>y[0]===id); return !!x&&(x[3]===1||(x[3]===2&&myVip)||(x[3]===3&&(profile.own||[]).includes(id))||(x[3]===4&&isAdmin))};
 const vipOnly=(L,id)=>L.some(x=>x[0]===id&&x[3]===2);
 let myVip=false, vipSet={}, adminAuto=false;
 const vipBtn=(id,n)=>'<button class="btn btn-ghost btn-sm" data-vip="'+esc(id)+'" data-n="'+esc(n||'')+'" data-on="'+(vipSet[id]?1:0)+'" type="button">'+(vipSet[id]?'👑 ถอด VIP':'👑 ตั้งเป็น VIP')+'</button>';
@@ -2452,6 +2421,7 @@ function bindVipChat(){
   });
   /* แอดมิน: ตั้ง/ถอด VIP */
   $('#admMembers').addEventListener('click',async e=>{
+    const pg=e.target.closest('[data-mpg]'); if(pg){ memPg=Math.max(0,memPg+(+pg.dataset.mpg)); paintMembers(); return }
     const b=e.target.closest('[data-vip]'); if(!b||!isAdmin) return;
     const id=b.dataset.vip, on=b.dataset.on==='1';
     try{
@@ -2496,171 +2466,10 @@ function bindVipChat(){
   $('#imgDlg').addEventListener('click',e=>{ if(e.target.id==='imgDlg') $('#imgDlg').close() });
 }
 
-
-/* ===================== ส่วนเสริม: ยศ · แต้ม · ร้านแลกแต้ม · แอดมินแบ่งหน้า · โฆษณา ===================== */
-var TW_RANKS=[[0,'🐟','ลูกวาฬ'],[30,'🐬','โลมาน้อย'],[100,'🦈','ฉลามนักคิด'],[250,'🐋','วาฬเงิน'],[500,'🐳','วาฬทอง'],[1000,'🐉','ตำนานเทควาฬ']];
-var TWS={}, mPg=1, mQ='', mF='all', twAdsData=null, twAdI=0, twAdPause=0;
-var TW_DEF_ADS=[{g:'linear-gradient(120deg,#FF6B00,#FFA24D)',e:'✍️',b:'เริ่มสร้างคำสั่ง',t:'สร้างคำสั่งลงส่วนกลาง รับ 10 แต้มต่อครั้ง',d:'แอดมินอนุมัติแล้วได้แต้มทันที สะสมไว้แลกของตกแต่ง',a:'#profile'},{g:'linear-gradient(120deg,#2F86D6,#12B5CB)',e:'🎁',b:'เปิดร้านแลกแต้ม',t:'ร้านแลกแต้ม',d:'กรอบรูป · พื้นหลัง · เอฟเฟกต์ชื่อ แลกได้ด้วยแต้มสะสม',a:'shop'},{g:'linear-gradient(120deg,#7b4fe0,#C1121F)',e:'📢',b:'ติดต่อแอดมิน',t:'ลงโฆษณากับ TechWhale',d:'ติดต่อแอดมินผ่านเพจ Facebook',a:'#fbpage'}];
-(function(){
-  const G={frame:FRAMES,banner:BNS,fx:FXS};
-  [['frame','sf1','🔥 เปลวส้ม',1,30],['frame','sf2','❄️ น้ำแข็ง',1,50],['frame','sf3','🌸 ซากุระ',0,50],['frame','sf4','💚 นีออน',1,80],['frame','sf5','🥇 ทองคำ',0,100],['banner','sb1','🌅 อรุณรุ่ง',0,40],['banner','sb2','🌌 กาแล็กซี่',1,100],['fx','sx1','💎 ฟ้าเรืองแสง',0,40],['fx','sx2','✨ ทองประกาย',1,80]].forEach(([t,id,n,a,c])=>{TWS[id]={t,n,c};G[t].push([id,n,a,1])});
-  [['frame','vf1','👑 ราชาทอง',1],['frame','vf2','👑 จักรพรรดิม่วง',1],['banner','vb1','👑 ราชวงศ์',0],['banner','vb2','👑 เพลิงมังกร',1],['fx','vx1','👑 ทองราชา',1],['fx','vx2','👑 ไฟมังกร',1]].forEach(([t,id,n,a])=>G[t].push([id,n,a,2]));
-})();
-
-/* ---- ยศ + แต้ม (10 แต้ม/คำสั่งที่แอดมินอนุมัติลงส่วนกลาง) ---- */
-function twTier(p){ let i=0; TW_RANKS.forEach((r,k)=>{ if(p>=r[0]) i=k }); return i }
-function twPosts(pid){ let a=[]; try{ a=comm||[] }catch(_){} return a.filter(x=>x.by===pid&&x.status!=='pending'&&x.status!=='rejected').length }
-function twEarned(pid){ return 10*twPosts(pid) }
-function twBal(){ return user?Math.max(0,twEarned(user.pid)-(+profile.spent||0)):0 }
-function twRankHTML(pid,email,adm,vip){
-  const r=TW_RANKS[twTier(twEarned(pid))];
-  return (adm?'<span class="tw-rk adm">🛡 '+((email||'').toLowerCase()===ADMIN_EMAIL?'แอดมินสูงสุด':'ผู้ดูแลระบบ')+'</span>':'')+'<span class="tw-rk">'+r[1]+' '+r[2]+'</span>'+(vip?'<span class="tw-rk vip">👑 VIP</span>':'');
-}
-function twProfile(){
-  const e=$('#pEmail'); if(!e||!user) return;
-  let b=$('#twPts'); if(!b){ b=document.createElement('div'); b.id='twPts'; b.className='tw-pts'; e.after(b) }
-  const er=twEarned(user.pid), ti=twTier(er), nx=TW_RANKS[ti+1], cur=TW_RANKS[ti][0];
-  b.innerHTML='<div class="tw-rks">'+twRankHTML(user.pid,user.email,isAdmin,myVip)+'</div><div class="tw-pt"><b>⭐ '+twBal()+'</b> แต้มคงเหลือ <small class="hint">(สะสมรวม '+er+')</small></div>'
-   +(nx?'<div class="tw-bar" title="ความคืบหน้าไปยศถัดไป"><i style="width:'+Math.min(100,Math.round((er-cur)/(nx[0]-cur)*100))+'%"></i></div><small class="hint">อีก '+(nx[0]-er)+' แต้มเป็น '+nx[1]+' '+nx[2]+'</small>':'<small class="hint">ได้ยศสูงสุดแล้ว 🎉</small>')
-   +'<div class="row"><button class="btn btn-ghost btn-sm" type="button" id="twShopBtn">🎁 ร้านแลกแต้ม</button></div><small class="hint">สร้างคำสั่งลงส่วนกลาง เมื่อแอดมินอนุมัติ รับ 10 แต้ม/ครั้ง</small>';
-}
-function twAdminRank(){
-  const p=document.querySelector('#admBody .p-info'); if(!p) return;
-  let b=$('#twAdmRank'); if(!b){ b=document.createElement('div'); b.id='twAdmRank'; b.className='tw-rks'; b.style.marginTop='6px'; p.appendChild(b) }
-  b.innerHTML='<span class="tw-rk adm">🛡 '+(user&&(user.email||'').toLowerCase()===ADMIN_EMAIL?'ยศ: แอดมินสูงสุด':'ยศ: ผู้ดูแลระบบ')+'</span>'+(user?'<span class="tw-rk">⭐ '+twBal()+' แต้ม</span>':'');
-}
-function renderProfile(){ renderProfile0(); socialProfile(); twProfile() }
-function renderAdmin(){ renderAdmin0(); renderAdm2(); twAdminRank(); twAdList(); try{ twStatPaint() }catch(_){} }
-(function(){ const o=loadComm; loadComm=async function(){ const r=await o.apply(this,arguments); try{ twProfile(); if(isAdmin) paintMembers() }catch(_){} return r } })();
-
-/* ---- ร้านแลกแต้ม ---- */
-function twShopOpen(){ if(!user){ toast('เข้าสู่ระบบก่อนจึงจะแลกแต้มได้'); openAuth('in'); return } twShopPaint(); const d=$('#twShopDlg'); if(!d.open) d.showModal() }
-function twShopPaint(){
-  const own=profile.owned||[], bal=twBal();
-  const g=t=>Object.entries(TWS).filter(([,x])=>x.t===t).map(([id,x])=>{
-    const pv=t==='frame'?avH(user.name,profile.avatar,id,'md'):t==='banner'?'<div class="cover sm" data-bn="'+id+'"></div>':'<span class="nm" data-fx="'+id+'">Aa ชื่อ</span>', has=own.includes(id);
-    return '<div class="dc-t"><span class="pv">'+pv+'</span><b>'+esc(x.n)+'</b>'+(has?'<button class="btn btn-primary btn-sm" type="button" data-tuse="'+id+'">ใช้เลย</button>':'<button class="btn btn-ghost btn-sm" type="button" data-tbuy="'+id+'"'+(bal<x.c?' style="opacity:.6"':'')+'>⭐ '+x.c+' แต้ม</button>')+'</div>';
-  }).join('');
-  $('#twShopBody').innerHTML='<p class="note"><b>⭐ '+bal+' แต้มของคุณ</b> · ได้ 10 แต้มทุกครั้งที่คำสั่งของคุณได้รับอนุมัติลงส่วนกลาง</p><h3>🖼 กรอบรูป</h3><div class="dc-g">'+g('frame')+'</div><h3>🌄 พื้นหลังโปรไฟล์</h3><div class="dc-g">'+g('banner')+'</div><h3>✨ เอฟเฟกต์ชื่อ</h3><div class="dc-g">'+g('fx')+'</div><p class="hint">👑 สมาชิก VIP ได้ของพิเศษเพิ่มอีกในปุ่ม "ตกแต่งโปรไฟล์" (ไม่ต้องใช้แต้ม)</p>';
-}
-function twBuy(id){
-  const it=TWS[id]; if(!it||!user) return; const o=profile.owned||[]; if(o.includes(id)) return;
-  if(twBal()<it.c){ toast('แต้มไม่พอ ขาดอีก '+(it.c-twBal())+' แต้ม'); return }
-  if(!confirm('แลก "'+it.n+'" ด้วย '+it.c+' แต้มใช่หรือไม่')) return;
-  profile.owned=[...o,id]; profile.spent=(+profile.spent||0)+it.c; persistAll(); twShopPaint(); twProfile(); toast('แลกสำเร็จ กด "ใช้เลย" ได้เลย');
-}
-function twUse(id){
-  const it=TWS[id]; if(!it||!(profile.owned||[]).includes(id)) return;
-  profile[it.t]=id; if(it.t==='banner') profile.bannerImg=''; persistAll(); updateUserUI(); renderProfile(); $('#twShopDlg').close(); toast('เปลี่ยนเรียบร้อย');
-}
-document.addEventListener('click',e=>{
-  const T=e.target.closest?e.target:e.target.parentElement; if(!T) return;
-  const k=T.closest('#dcList [data-dk]');
-  if(k){ const it=TWS[k.dataset.dk]; if(it&&!(profile.owned||[]).includes(k.dataset.dk)){ e.stopPropagation(); e.preventDefault(); toast('🎁 ต้องแลกด้วยแต้มในร้านก่อน'); twShopOpen() } return }
-  let x;
-  if((x=T.closest('[data-tbuy]'))) twBuy(x.dataset.tbuy);
-  else if((x=T.closest('[data-tuse]'))) twUse(x.dataset.tuse);
-  else if(T.closest('#twShopBtn,#mShop')) twShopOpen();
-  else if(T.closest('#twShopClose')) $('#twShopDlg').close();
-},true);
-(function(){
-  const d=document.createElement('dialog'); d.id='twShopDlg'; d.setAttribute('aria-label','ร้านแลกแต้ม');
-  d.innerHTML='<div class="tw-sh"><div class="tw-sh-h"><h2>🎁 ร้านแลกแต้ม</h2><button type="button" class="icon-btn" id="twShopClose" aria-label="ปิด">✕</button></div><div id="twShopBody"></div></div>';
-  document.body.appendChild(d);
-  const m=document.querySelector('#menuPanel [data-m=share]'); if(m){ const b=document.createElement('button'); b.type='button'; b.id='mShop'; b.textContent='🎁 ร้านแลกแต้ม'; m.after(b) }
-})();
-
-/* ---- แอดมิน: รายชื่อสมาชิกแบ่งหน้า + ค้นหา + ยศ/แต้ม ---- */
-function paintMembers(){
-  try{ twStatPaint() }catch(_){}
-  const box=$('#admMembers'); if(!box||!USE_FB) return;
-  if(!user){ box.innerHTML='<p class="hint">เข้าสู่ระบบด้วยบัญชีแอดมิน ('+ADMIN_EMAIL+') ก่อน เพื่อดูรายชื่อสมาชิกจาก Firestore</p>'; return }
-  if(memErr){ box.innerHTML='<p class="hint">โหลดรายชื่อสมาชิกไม่ได้ ('+esc(memErr)+') — ตรวจว่าเข้าสู่ระบบด้วยบัญชีแอดมินและอัปเดต Firestore Rules แล้ว</p>'; return }
-  if(!box.querySelector('#mList')){
-    box.innerHTML='<div class="tw-mbar"><input id="mQ" type="search" placeholder="🔍 ค้นหาชื่อ / อีเมล" aria-label="ค้นหาสมาชิก"><select id="mF" aria-label="กรองสมาชิก"><option value="all">ทั้งหมด</option><option value="vip">👑 VIP</option><option value="adm">🛡 แอดมิน</option></select></div><div class="hint" id="mInfo"></div><div id="mList"></div><nav class="pager tw-mpg" id="mPgr" aria-label="เปลี่ยนหน้ารายชื่อ"></nav>';
-    $('#mQ').addEventListener('input',e=>{ mQ=e.target.value.trim().toLowerCase(); mPg=1; paintMembers() });
-    $('#mF').addEventListener('change',e=>{ mF=e.target.value; mPg=1; paintMembers() });
-    $('#mPgr').addEventListener('click',e=>{ const b=e.target.closest('[data-mp]'); if(b&&!b.disabled){ mPg=+b.dataset.mp; paintMembers(); box.scrollIntoView({block:'start'}) } });
-  }
-  const PER=10, adm=x=>(x.email||'').toLowerCase()===ADMIN_EMAIL;
-  const all=[...memList].sort((x,y)=>(tsMs(y.lastSeen)-tsMs(x.lastSeen))||(tsMs(y.createdAt)-tsMs(x.createdAt)));
-  const a=all.filter(x=>(!mQ||((x.displayName||'')+' '+(x.email||'')).toLowerCase().includes(mQ))&&(mF==='all'||(mF==='vip'?vipSet[x.uid]:adm(x))));
-  const N=Math.max(1,Math.ceil(a.length/PER)); mPg=Math.min(Math.max(1,mPg||1),N);
-  const PV={'google.com':'Google','password':'อีเมล/รหัสผ่าน'};
-  $('#mInfo').innerHTML='<b>สมาชิกทั้งหมด '+all.length+' คน</b>'+(a.length!==all.length?' · พบ '+a.length+' คน':'')+' · หน้า '+mPg+'/'+N+' · ซิงค์สดจาก Cloud Firestore';
-  $('#mList').innerHTML=a.length?a.slice((mPg-1)*PER,mPg*PER).map(x=>{ const pid=pidOf({uid:x.uid});
-    return '<div class="adm-row"><div><b>'+esc(x.displayName||'(ยังไม่มีชื่อ)')+'</b> '+(Date.now()-tsMs(x.lastSeen)<150000?'<span class="tw-rk" style="background:#e6f7ec;color:#0f7a3d;border-color:#9fdcb4">🟢 ออนไลน์</span> ':'')+twRankHTML(pid,x.email,adm(x),vipSet[x.uid])+
-    '<div class="hint">'+esc(x.email||('uid: '+String(x.uid).slice(0,8)+' · ยังไม่ได้ล็อกอินหลังอัปเดต'))+(x.provider?' · '+esc(PV[x.provider]||x.provider):'')+'</div>'+
-    '<div class="hint">สมัคร '+esc(fmtT(x.createdAt))+' · เข้าล่าสุด '+esc(fmtT(x.lastSeen))+' · ⭐ สะสม '+twEarned(pid)+' แต้ม ('+twPosts(pid)+' คำสั่ง)</div></div><div>'+vipBtn(x.uid,x.displayName)+'</div></div>' }).join(''):'<p class="hint">ไม่พบสมาชิกที่ตรงกับการค้นหา</p>';
-  const pg=[]; for(let i=1;i<=N;i++) if(i===1||i===N||Math.abs(i-mPg)<=1) pg.push(i); 
-  let h='<button type="button" data-mp="'+(mPg-1)+'"'+(mPg<2?' disabled':'')+' aria-label="หน้าก่อนหน้า">‹</button>', last=0;
-  pg.forEach(i=>{ if(i-last>1) h+='<span aria-hidden="true">…</span>'; h+='<button type="button" data-mp="'+i+'"'+(i===mPg?' class="on" aria-current="page"':'')+'>'+i+'</button>'; last=i });
-  $('#mPgr').innerHTML=N>1?h+'<button type="button" data-mp="'+(mPg+1)+'"'+(mPg>=N?' disabled':'')+' aria-label="หน้าถัดไป">›</button>':'';
-}
-
-/* ---- โฆษณาหน้าแรก (แถบเลื่อน) ---- */
-function twAdsRender(){
-  const vp=$('#twAdVp'); if(!vp) return; const L=(twAdsData&&twAdsData.length)?twAdsData:TW_DEF_ADS;
-  vp.innerHTML=L.map((x,i)=>{
-    const l=x.l&&/^https?:\/\//i.test(x.l)?x.l:(x.a&&x.a!=='shop'?x.a:'#'), ext=/^https?:/i.test(l), cta=x.b||((x.l||x.a)?'ดูเพิ่มเติม':'');
-    const bg=x.img&&avOK(x.img)?'url("'+x.img+'") center/cover':(x.g||'linear-gradient(120deg,#FF6B00,#FFA24D)');
-    return '<a class="tw-ad" href="'+esc(l)+'"'+(ext?' target="_blank" rel="noopener sponsored"':'')+(x.a==='shop'?' data-shop="1"':'')+' style="background:'+esc(bg)+'" aria-label="โฆษณาที่ '+(i+1)+': '+esc(x.t||'')+'">'+(x.e?'<span class="tw-ad-em" aria-hidden="true">'+x.e+'</span>':'')+'<span class="tw-ad-tag">โฆษณา</span><span class="tw-ad-t"><b>'+esc(x.t||'')+'</b>'+(x.d?'<small>'+esc(x.d)+'</small>':'')+(cta?'<span class="tw-ad-cta">'+esc(cta)+' →</span>':'')+'</span></a>';
-  }).join('');
-  $('#twAdDots').innerHTML=L.length>1?L.map((_,i)=>'<button type="button" data-ad="'+i+'" aria-label="ไปโฆษณาที่ '+(i+1)+'"'+(i?'':' class="on"')+'></button>').join(''):'';
-  document.querySelectorAll('.tw-ad-a').forEach(b=>b.hidden=L.length<2); twAdI=0; vp.scrollLeft=0;
-}
-function twAdGo(i){ const vp=$('#twAdVp'), c=[...vp.children], n=c.length; if(!n) return; const s=c[(i+n)%n]; vp.scrollTo({left:Math.max(0,s.offsetLeft-(vp.clientWidth-s.offsetWidth)/2),behavior:'smooth'}) }
-async function twAdsLoad(t){
-  t=t||0;
-  try{ if(USE_FB&&!(FB&&FB.db)){ if(t<12) setTimeout(()=>twAdsLoad(t+1),700); return }
-    const a=await SH.list('official'); twAdsData=a.filter(x=>x&&x.ad&&x.t).sort((x,y)=>(y.ts||0)-(x.ts||0)).slice(0,10) }catch(_){ twAdsData=null }
-  twAdsRender(); twAdList();
-}
-function twAdList(){
-  const b=$('#adList'); if(!b||!isAdmin) return;
-  b.innerHTML=(twAdsData&&twAdsData.length)?twAdsData.map(x=>'<div class="adm-row"><div class="tw-ad-row">'+(x.img&&avOK(x.img)?'<img src="'+x.img+'" alt="">':'')+'<div><b>'+esc(x.t)+'</b><div class="hint">'+esc(x.l||'ไม่มีลิงก์')+'</div></div></div><button class="btn btn-ghost btn-sm" type="button" data-addel="'+esc(x.id)+'">ลบ</button></div>').join(''):'<p class="hint">ยังไม่มีโฆษณาของคุณ (ตอนนี้หน้าแรกแสดงแบนเนอร์ตัวอย่าง)</p>';
-}
-(function(){
-  const S=$('#twAds'), vp=$('#twAdVp'); if(!S) return;
-  vp.addEventListener('scroll',()=>{ const mid=vp.scrollLeft+vp.clientWidth/2; let b=0,bd=1e9; [...vp.children].forEach((s,k)=>{ const d=Math.abs(s.offsetLeft+s.offsetWidth/2-mid); if(d<bd){ bd=d; b=k } });
-    if(b!==twAdI){ twAdI=b; document.querySelectorAll('#twAdDots button').forEach((x,k)=>x.classList.toggle('on',k===b)) } },{passive:true});
-  const P=on=>$('#twAdDots').classList.toggle('pause',!!on); let pt;
-  S.addEventListener('mouseenter',()=>P(1)); S.addEventListener('mouseleave',()=>P(0)); S.addEventListener('focusin',()=>P(1)); S.addEventListener('focusout',()=>P(0));
-  S.addEventListener('touchstart',()=>{ clearTimeout(pt); P(1) },{passive:true}); S.addEventListener('touchend',()=>{ pt=setTimeout(()=>P(0),3500) },{passive:true});
-  $('#twAdDots').addEventListener('animationend',e=>{ if(e.animationName==='twFill') twAdGo(twAdI+1) });
-  S.addEventListener('click',e=>{ const d=e.target.closest('[data-ad]'), n=e.target.closest('[data-adn]'), s=e.target.closest('a[data-shop]');
-    if(d) twAdGo(+d.dataset.ad); else if(n) twAdGo(twAdI+(+n.dataset.adn)); else if(s){ e.preventDefault(); twShopOpen() } });
-  const vis=()=>{ S.hidden=/^#(profile|admin|community|u\/)/.test(location.hash) }; addEventListener('hashchange',vis); vis();
-  twAdsRender();
-  $('#adForm').addEventListener('submit',async e=>{ e.preventDefault(); if(!isAdmin){ toast('ต้องเป็นแอดมิน'); return }
-    const t=$('#adT').value.trim(), l=$('#adL').value.trim(), d=$('#adD').value.trim(), bt=$('#adB').value.trim(), f=$('#adI').files[0];
-    if(!t){ toast('ใส่หัวข้อโฆษณาก่อน'); return } if(l&&!/^https?:\/\//i.test(l)){ toast('ลิงก์ต้องขึ้นต้นด้วย https://'); return }
-    let img=''; if(f){ try{ img=await imgToData(f,1200,400,.78,true) }catch(_){ toast('อัปโหลดรูปไม่สำเร็จ'); return } }
-    const id='ad_'+Date.now().toString(36);
-    try{ await SH.set('official',id,{id,ad:1,t,l,d,b:bt,img,ts:Date.now()}); $('#adForm').reset(); toast('เพิ่มโฆษณาแล้ว'); twAdsLoad() }catch(x){ toast('บันทึกโฆษณาไม่สำเร็จ — ต้องล็อกอินด้วยบัญชีแอดมินที่ Firebase'+(typeof fbWhy==='function'?fbWhy(x):'')) } });
-  $('#adList').addEventListener('click',async e=>{ const b=e.target.closest('[data-addel]'); if(!b||!confirm('ลบโฆษณานี้ใช่หรือไม่')) return;
-    try{ await SH.del('official',b.dataset.addel); toast('ลบแล้ว'); twAdsLoad() }catch(_){ toast('ลบไม่สำเร็จ — ต้องล็อกอินด้วยบัญชีแอดมินที่ Firebase') } });
-})();
-function socialReady(){ officialWatch(); syncPub(); loadComm(); pendBadge(); chatRestart(); supWatch(); if(isAdmin) admSupStart(); twAdsLoad() }
-twAdsLoad();
-
-/* ---- แอดมิน: สถานะเว็บ + คนออนไลน์ (นับสมาชิกที่ lastSeen ภายใน 2.5 นาที) ---- */
-function twStatPaint(){
-  const g=$('#twSg'); if(!g||!isAdmin) return;
-  const now=Date.now(), ls=x=>tsMs(x.lastSeen), on=memList.filter(x=>now-ls(x)<150000), c=(n,l)=>'<div class="tw-sc"><b>'+n+'</b><small>'+l+'</small></div>';
-  let pc=0,sw=0,cn=0,vn=0; try{ pc=pendN; sw=supWait; cn=(comm||[]).length; vn=Object.keys(vipSet).length }catch(_){}
-  $('#twOn').textContent=on.length;
-  g.innerHTML=c(memList.filter(x=>now-ls(x)<900000).length,'ออนไลน์ใน 15 นาที')+c(memList.filter(x=>now-ls(x)<86400000).length,'เข้าใช้ใน 24 ชม.')+c(memList.length,'สมาชิกทั้งหมด')+c(vn,'👑 สมาชิก VIP')+c(pc,'คำสั่งรออนุมัติ')+c(cn,'คำสั่งในส่วนกลาง')+c(sw,'แชทรอตอบ');
-  $('#twWho').innerHTML=on.slice(0,15).map(x=>'<span>🟢 '+esc(x.displayName||x.email||'สมาชิก')+'</span>').join('')+(on.length>15?'<span>+'+(on.length-15)+' คน</span>':'');
-  $('#twStatT').textContent='อัปเดต '+new Date().toLocaleTimeString('th-TH',{hour:'2-digit',minute:'2-digit',second:'2-digit'});
-}
-function twBeat(){ try{ if(!USE_FB||!user||!FB||!FB.db||document.hidden) return; FB.db.collection('users').doc(user.uid).set({lastSeen:firebase.firestore.FieldValue.serverTimestamp()},{merge:true}).catch(()=>{}) }catch(_){} }
-setInterval(twBeat,60000); setInterval(()=>{ try{ twStatPaint() }catch(_){} },15000); setTimeout(twBeat,8000);
-document.addEventListener('visibilitychange',()=>{ if(!document.hidden) twBeat() });
 /* ===================== เริ่มทำงาน ===================== */
 $('#year').textContent = new Date().getFullYear();
 setTheme(load(K.theme, window.matchMedia&&matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light'));
-applySet();buildChips();buildSelects();bind();bindAuth();bindAdmin();bindMenu();bindExtra();bindSocial();bindVipChat();bindChipScroll();bindWhale();render();setDaily(false);route();
+applySet();buildChips();buildSelects();bind();bindAuth();bindAdmin();bindMenu();bindExtra();bindSocial();bindVipChat();bindAds();bindChipScroll();bindWhale();render();setDaily(false);route();
 backend.init(onAuth).catch(e=>{console.error('[TechWhale] backend.init',e);authReady=true;toast('เชื่อมต่อระบบบัญชีไม่ได้ ใช้งานแบบแขกไปก่อน ('+((e&&(e.code||e.message))||'โหลด Firebase SDK ไม่ได้ ตรวจอินเทอร์เน็ต/ตัวบล็อกโฆษณา')+')')});
 })();
 </script>
